@@ -1,0 +1,90 @@
+#phishguard-threat-banner-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(6, 9, 14, 0.94) !important;
+    backdrop-filter: blur(12px) !important;
+    z-index: 2147483647 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.phishguard-banner-card {
+    max-width: 520px !important;
+    background: #0a0f18 !important;
+    border: 1px solid rgba(255, 51, 102, 0.5) !important;
+    box-shadow: 0 0 40px rgba(255, 51, 102, 0.3) !important;
+    border-radius: 16px !important;
+    padding: 28px !important;
+    color: #f1f5f9 !important;
+    text-align: left !important;
+}
+
+.phishguard-banner-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin-bottom: 16px !important;
+}
+
+.phishguard-shield-pulse {
+    font-size: 32px !important;
+}
+
+.phishguard-banner-header h3 {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    color: #ff3366 !important;
+    margin: 0 !important;
+    letter-spacing: 0.5px !important;
+}
+
+.phishguard-banner-header p {
+    font-size: 12px !important;
+    color: #94a3b8 !important;
+    margin: 2px 0 0 !important;
+}
+
+.phishguard-banner-body {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    color: #cbd5e1 !important;
+    margin-bottom: 22px !important;
+}
+
+.phishguard-banner-actions {
+    display: flex !important;
+    gap: 10px !important;
+}
+
+.phishguard-btn-danger {
+    flex: 1 !important;
+    height: 42px !important;
+    background: #ff3366 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
+    transition: opacity 0.2s !important;
+}
+
+.phishguard-btn-danger:hover {
+    opacity: 0.9 !important;
+}
+
+.phishguard-btn-secondary {
+    height: 42px !important;
+    padding: 0 14px !important;
+    background: #1e293b !important;
+    color: #94a3b8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+}

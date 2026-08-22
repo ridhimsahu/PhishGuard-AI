@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard Extension Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="options-container">
+        <header class="options-header">
+            <div class="brand-row">
+                <span class="brand-icon">🛡️</span>
+                <div>
+                    <h1>PhishGuard Extension Settings</h1>
+                    <p>Configure automated threat scanning, sensitivity, and whitelist registries.</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="options-body">
+            <!-- Section: General -->
+            <div class="settings-card">
+                <h2>Protection Controls</h2>
+                <div class="setting-row">
+                    <div>
+                        <strong>Real-Time Link Inspection</strong>
+                        <p>Automatically analyze on-page links when hovering or navigating.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="optRealtimeToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Threat Notifications</strong>
+                        <p>Display OS-level desktop notifications when critical phishing is detected.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="optNotifToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section: Sensitivity -->
+            <div class="settings-card">
+                <h2>AI Detection Sensitivity</h2>
+                <div class="setting-row">
+                    <div>
+                        <strong>Classifier Sensitivity Threshold</strong>
+                        <p>Higher sensitivity catches early zero-day indicators but may flag new domains.</p>
+                    </div>
+                    <select class="settings-select" id="optSensitivitySelect">
+                        <option value="low">Low (Conservative)</option>
+                        <option value="medium" selected>Medium (Standard 75%)</option>
+                        <option value="high">High (Strict AI 60%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section: Allow / Block List -->
+            <div class="settings-card">
+                <h2>Domain Allow & Block Lists</h2>
+                <div class="lists-grid">
+                    <div>
+                        <strong>Trusted Allow List</strong>
+                        <textarea class="settings-textarea mono" id="optAllowList" rows="4" placeholder="google.com&#10;github.com"></textarea>
+                    </div>
+                    <div>
+                        <strong>Blocked Threat Domains</strong>
+                        <textarea class="settings-textarea mono" id="optBlockList" rows="4" placeholder="netflix-billing-update.info&#10;paypal-secure-verify.net"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <button class="btn-save" id="optSaveBtn">Save Changes</button>
+                <span class="save-status" id="optSaveStatus"></span>
+            </div>
+        </main>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

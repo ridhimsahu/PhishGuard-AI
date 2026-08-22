@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard Link Scanner</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Topbar -->
+        <header class="popup-header">
+            <div class="brand-row">
+                <div class="brand-badge">
+                    <span class="shield-icon">🛡️</span>
+                    <span class="brand-title">PhishGuard</span>
+                </div>
+                <div class="version-tag">v2.1.0</div>
+            </div>
+
+            <div class="protection-switch-wrap">
+                <div class="protection-indicator">
+                    <span class="status-dot active" id="protectionDot"></span>
+                    <span class="status-text" id="protectionStatusText">Protection is active</span>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="protectionToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="popup-tabs">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="insights">Insights</button>
+            <button class="tab-btn" data-tab="history">History</button>
+            <button class="tab-btn" data-tab="manual">Scan URL</button>
+        </nav>
+
+        <!-- Tab 1: Overview -->
+        <div class="tab-pane active" id="tab-overview">
+            <div class="current-site-card">
+                <div class="site-header">
+                    <span class="site-label">CURRENT WEBSITE</span>
+                    <span class="verdict-tag safe" id="currentVerdictBadge">✓ SAFE</span>
+                </div>
+                <div class="site-url mono" id="currentSiteUrl">Loading current tab...</div>
+                
+                <div class="risk-meter-box">
+                    <div class="risk-score-display">
+                        <span class="score-label">Risk Score</span>
+                        <span class="score-num safe" id="currentRiskScore">8.4%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-bar safe" id="currentRiskBar" style="width: 8.4%;"></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons-row">
+                    <button class="btn-primary" id="scanCurrentPageBtn">⚡ Scan Page</button>
+                    <button class="btn-secondary" id="reportDomainBtn">🚨 Report</button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-val" id="statTodayScans">24</span>
+                    <span class="stat-lbl">Today's Scans</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-val threat" id="statBlockedThreats">5</span>
+                    <span class="stat-lbl">Threats Blocked</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-val safe" id="statSafeSites">19</span>
+                    <span class="stat-lbl">Safe Domains</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Insights -->
+        <div class="tab-pane" id="tab-insights">
+            <div class="insights-list" id="insightsList">
+                <div class="insight-item">
+                    <span class="insight-icon">🔒</span>
+                    <div class="insight-info">
+                        <strong>SSL Trust & Certificate</strong>
+                        <span>Valid Extended Validation (EV) Verified</span>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <span class="insight-icon">📅</span>
+                    <div class="insight-info">
+                        <strong>Domain Inception Age</strong>
+                        <span>Established Domain (&gt; 3,200 Days)</span>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <span class="insight-icon">🧠</span>
+                    <div class="insight-info">
+                        <strong>AI Classifier Confidence</strong>
+                        <span>98.8% Legitimate Profile Match</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: History -->
+        <div class="tab-pane" id="tab-history">
+            <div class="history-list" id="popupHistoryList">
+                <!-- Dynamically loaded -->
+            </div>
+        </div>
+
+        <!-- Tab 4: Manual Scan -->
+        <div class="tab-pane" id="tab-manual">
+            <form class="manual-scan-form" id="manualScanForm">
+                <input type="text" class="manual-input mono" id="manualScanInput" placeholder="Enter URL or link to check..." required>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Run Threat Inspection →</button>
+            </form>
+            <div id="manualScanResult" class="manual-result-box" style="display: none;"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="popup-footer">
+            <button class="footer-link-btn" id="openDashboardBtn">📊 Open SOC Console</button>
+            <button class="footer-link-btn" id="openOptionsBtn">⚙️ Settings</button>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

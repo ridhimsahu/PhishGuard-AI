@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHISHGUARD — AI-Powered Phishing Detection & Threat Intelligence</title>
+    <meta name="description" content="Enterprise cybersecurity platform and SOC threat intelligence command center.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f2fe'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v4.7c0 4.67-3.13 9.04-7 10.18-3.87-1.14-7-5.51-7-10.18V6.3l7-3.12z'/></svg>">
+    
+    <!-- Design System Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- ============================================================
+         SIDEBAR NAVIGATION
+         ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+            <div class="brand-text-wrap">
+                <div class="brand-title-main">
+                    PHISHGUARD <span class="badge-ai">AI</span>
+                </div>
+                <div class="brand-sub">SOC THREAT INTEL</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <!-- MAIN -->
+            <div class="nav-category">MAIN</div>
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#scanner" class="nav-item" data-section="scanner">
+                <span class="nav-icon">🔍</span>
+                <span>URL Scanner</span>
+                <span class="nav-badge live">CORE</span>
+            </a>
+            <a href="#history" class="nav-item" data-section="history">
+                <span class="nav-icon">📜</span>
+                <span>Scan History</span>
+            </a>
+
+            <!-- INTELLIGENCE -->
+            <div class="nav-category">INTELLIGENCE</div>
+            <a href="#nrd" class="nav-item" data-section="nrd">
+                <span class="nav-icon">⏱️</span>
+                <span>Newly Registered</span>
+                <span class="nav-badge live">NRD</span>
+            </a>
+            <a href="#threat" class="nav-item" data-section="threat">
+                <span class="nav-icon">🚨</span>
+                <span>Threat Intelligence</span>
+                <span class="nav-badge" id="threatNavBadge">48</span>
+            </a>
+            <a href="#ai-analysis" class="nav-item" data-section="ai-analysis">
+                <span class="nav-icon">🧠</span>
+                <span>AI Analysis</span>
+            </a>
+            <a href="#impersonation" class="nav-item" data-section="impersonation">
+                <span class="nav-icon">🎭</span>
+                <span>Brand Impersonation</span>
+            </a>
+            <a href="#map" class="nav-item" data-section="map">
+                <span class="nav-icon">🌐</span>
+                <span>Global Threat Map</span>
+            </a>
+
+            <!-- ANALYSIS -->
+            <div class="nav-category">ANALYSIS</div>
+            <a href="#comparison" class="nav-item" data-section="comparison">
+                <span class="nav-icon">🔬</span>
+                <span>Website Comparison</span>
+            </a>
+            <a href="#content" class="nav-item" data-section="content">
+                <span class="nav-icon">📄</span>
+                <span>Content Analysis</span>
+            </a>
+            <a href="#image-lab" class="nav-item" data-section="image-lab">
+                <span class="nav-icon">🖼️</span>
+                <span>Image Analysis</span>
+            </a>
+            <a href="#batch" class="nav-item" data-section="batch">
+                <span class="nav-icon">⚡</span>
+                <span>Batch Scanner</span>
+            </a>
+
+            <!-- REPORTS -->
+            <div class="nav-category">REPORTS</div>
+            <a href="#reports" class="nav-item" data-section="reports">
+                <span class="nav-icon">📑</span>
+                <span>Security Reports</span>
+            </a>
+            <a href="#export-center" class="nav-item" data-section="export-center">
+                <span class="nav-icon">📥</span>
+                <span>Export Center</span>
+            </a>
+
+            <!-- SYSTEM -->
+            <div class="nav-category">SYSTEM</div>
+            <a href="#notifications" class="nav-item" data-section="notifications">
+                <span class="nav-icon">🔔</span>
+                <span>Notifications</span>
+                <span class="nav-badge live" id="sidebarNotifBadge">3</span>
+            </a>
+            <a href="#settings" class="nav-item" data-section="settings">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+            <a href="#help" class="nav-item" data-section="help">
+                <span class="nav-icon">❓</span>
+                <span>Help & Docs</span>
+            </a>
+            <a href="#profile" class="nav-item" data-section="profile">
+                <span class="nav-icon">👤</span>
+                <span>Analyst Profile</span>
+            </a>
+
+            <!-- EXCLUSIVE -->
+            <div class="nav-category exclusive-nav-category">
+                <span>EXCLUSIVE</span>
+                <span class="badge-exclusive">NEW</span>
+            </div>
+            <a href="#extension" class="nav-item nav-item-exclusive" data-section="extension">
+                <span class="nav-icon">🧩</span>
+                <span>PhishGuard Extension</span>
+                <span class="nav-badge live">v2.1.0</span>
+            </a>
+            <a href="#browser-protection" class="nav-item nav-item-exclusive" data-section="browser-protection">
+                <span class="nav-icon">🛡️</span>
+                <span>Browser Protection</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="model-telemetry-badge">
+                <div class="radar-dot"></div>
+                <div class="model-text-info">
+                    <div class="model-title">ML Ensemble v2.4</div>
+                    <div class="model-sub">12 Feature Vectors Active</div>
+                </div>
+            </div>
+
+            <div class="sidebar-user-box">
+                <div class="user-profile-meta">
+                    <div class="user-avatar-pill" id="sidebarUserAvatar">RS</div>
+                    <div class="user-details-text">
+                        <div class="user-name-label" id="sidebarUserName">Ridhim Sahu</div>
+                        <div class="user-role-label" id="sidebarUserRole">Security Analyst</div>
+                    </div>
+                </div>
+                <button class="logout-action-btn" id="logoutBtn" title="Terminate Session">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ============================================================
+         MAIN PANEL CONTAINER
+         ============================================================ -->
+    <main class="main-panel">
+        
+        <!-- Top Navigation Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title" id="pageTitle">Security Command Center</h1>
+                <p class="page-subtitle" id="pageSubtitle">AI-powered monitoring of phishing domains, newly registered websites, and brand impersonation threats.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-search-wrap">
+                    <span class="search-icon-fixed">🔍</span>
+                    <input type="text" class="topbar-search-input" id="globalSearchInput" placeholder="Search domain, IP, hash...">
+                </div>
+
+                <div class="telemetry-ticker">
+                    <div class="ticker-item">
+                        <span class="ticker-dot"></span>
+                        <span>Feed: <span class="ticker-val">LIVE</span></span>
+                    </div>
+                    <div class="ticker-item">
+                        <span>Sync: <span class="ticker-val" id="syncClock">--:--:--</span></span>
+                    </div>
+                </div>
+
+                <button class="topbar-action-btn" id="quickScanBtn" title="Launch Command Palette">
+                    <span>⚡ Quick Scan</span>
+                    <span class="kbd-shortcut">Ctrl+K</span>
+                </button>
+
+                <!-- Notification Bell -->
+                <button class="icon-button" id="notifBellBtn" title="Threat Alerts">
+                    <span>🔔</span>
+                    <span class="notif-badge-pill" id="bellNotifDot"></span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button class="icon-button" id="themeToggleBtn" title="Toggle Theme">
+                    <span id="themeIcon">🌙</span>
+                </button>
+
+                <!-- User Profile Menu -->
+                <div class="profile-menu-container">
+                    <div class="profile-trigger-btn" id="profileMenuTrigger">
+                        <div class="user-avatar-pill" id="topbarUserAvatar" style="width: 28px; height: 28px; font-size: 11px;">RS</div>
+                        <span style="font-size: 12px; font-weight: 600;" id="topbarUserName">Ridhim</span>
+                        <span style="font-size: 10px; color: var(--text-muted);">▼</span>
+                    </div>
+
+                    <div class="profile-dropdown-menu" id="profileDropdown">
+                        <div class="dropdown-header-info">
+                            <div class="dropdown-user-name" id="dropdownUserName">Ridhim Sahu</div>
+                            <div class="dropdown-user-role">Security Analyst</div>
+                        </div>
+                        <div class="dropdown-item" onclick="setActiveSection('profile')">👤 Profile & Credentials</div>
+                        <div class="dropdown-item" onclick="setActiveSection('history')">📜 Scan History</div>
+                        <div class="dropdown-item" onclick="setActiveSection('settings')">⚙️ Platform Settings</div>
+                        <div class="dropdown-item" onclick="setActiveSection('help')">❓ Help & Documentation</div>
+                        <div class="dropdown-item danger" id="dropdownLogoutBtn">🚪 Log Out</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Panes -->
+        <div class="content-container">
+
+            <!-- ============================================================
+                 1. OVERVIEW / DASHBOARD PANE (SECURITY COMMAND CENTER)
+                 ============================================================ -->
+            <section class="section-pane active" id="section-overview">
+                
+                <!-- 8 KPI Metric Cards Grid -->
+                <div class="kpi-metrics-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <div class="kpi-icon-wrap">🌐</div>
+                            <span class="kpi-trend-tag info">+12.4%</span>
+                        </div>
+                        <div class="kpi-main-val" id="kpiTotalScanned">12,842</div>
+                        <div class="kpi-label">Domains Monitored</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <div class="kpi-icon-wrap" style="color: var(--blue);">⏱️</div>
+                            <span class="kpi-trend-tag info">+6.2%</span>
+                        </div>
+                        <div class="kpi-main-val" style="color: var(--blue);" id="kpiNewlyRegistered">1,248</div>
+                        <div class="kpi-label">Newly Registered Domains</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <div class="kpi-icon-wrap" style="color: var(--crimson);">🚨</div>
+                            <span class="kpi-trend-tag danger">+8.2%</span>
+                        </div>
+                        <div class="kpi-main-val" style="color: var(--crimson);" id="kpiPhishingDetected">1,284</div>
+                        <div class="kpi-label">Phishing Detected</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <div class="kpi-icon-wrap" style="color: var(--amber);">⚠️</div>
+                            <span class="kpi-trend-tag info">+3.1%</span>
+                        </div>
+                        <div class="kpi-main-val" style="color: var(--amber);" id="kpiSuspiciousWebsites">763</div>
+                        <div class="kpi-label">Suspicious Domains</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <div class="kpi-icon-wrap" style="color: var(--emerald);">🛡️</div>
+                            <span class="kpi-trend-tag positive">+14.6%</span>
+                        </div>
+                        <div class="kpi-main-val" style="color: var(--emerald);" id="kpiSafeWebsites">10,795</div>
+                        <div class="kpi-label">Safe Domains</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <div class="kpi-icon-wrap">⚡</div>
+                            <span class="kpi-trend-tag danger">24h Peak</span>
+                        </div>
+                        <div class="kpi-main-val" id="kpiThreatsToday">48</div>
+                        <div class="kpi-label">Threats Detected Today</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <div class="kpi-icon-wrap">🎯</div>
+                            <span class="kpi-trend-tag positive">High Conf.</span>
+                        </div>
+                        <div class="kpi-main-val" id="kpiAccuracy">96.8%</div>
+                        <div class="kpi-label">AI Detection Accuracy</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <div class="kpi-icon-wrap">⏱️</div>
+                            <span class="kpi-trend-tag info">Sub-second</span>
+                        </div>
+                        <div class="kpi-main-val" id="kpiAvgScanTime">1.8s</div>
+                        <div class="kpi-label">Average Analysis Time</div>
+                    </div>
+                </div>
+
+                <!-- Security Score & Live Threat Stream Row -->
+                <div class="score-activity-row">
+                    <!-- Threat Exposure Radial Score -->
+                    <div class="cyber-card security-score-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span>🛡️</span>
+                                <span>Threat Exposure</span>
+                            </div>
+                            <span class="card-badge live">AI EVALUATED</span>
+                        </div>
+                        <div class="radial-score-container">
+                            <div class="radial-svg-wrap">
+                                <svg width="160" height="160" viewBox="0 0 160 160">
+                                    <circle cx="80" cy="80" r="66" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="none"/>
+                                    <circle id="radialScoreCircle" cx="80" cy="80" r="66" stroke="url(#scoreGradient)" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="415" stroke-dashoffset="75"/>
+                                    <defs>
+                                        <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#00f2fe"/>
+                                            <stop offset="100%" stop-color="#00f5a0"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="radial-score-center">
+                                    <div class="radial-numeric-score" id="overallScoreVal">82</div>
+                                    <div class="radial-score-total">OUT OF 100</div>
+                                </div>
+                            </div>
+                            <span class="security-score-badge low" id="overallScoreBadge">LOW RISK</span>
+                            <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px; max-width: 250px;">
+                                98.4% of corporate traffic is clean with zero active zero-day perimeter breaches detected.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Live Threat Feed -->
+                    <div class="cyber-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span>📡</span>
+                                <span>LIVE THREAT FEED</span>
+                            </div>
+                            <span class="card-badge live">REAL-TIME RADAR</span>
+                        </div>
+                        <div class="threat-activity-stream" id="threatActivityStream">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Threat Analytics Charts Grid -->
+                <div class="analytics-charts-grid">
+                    <div class="cyber-card">
+                        <div class="card-header">
+                            <div class="card-title"><span>📈</span><span>Threat Detection Over Time</span></div>
+                            <span class="card-badge">12H TREND</span>
+                        </div>
+                        <div class="chart-box-wrap"><canvas id="timelineChartCanvas"></canvas></div>
+                    </div>
+
+                    <div class="cyber-card">
+                        <div class="card-header">
+                            <div class="card-title"><span>🍩</span><span>Threat Distribution</span></div>
+                            <span class="card-badge">TELEMETRY</span>
+                        </div>
+                        <div class="chart-box-wrap"><canvas id="distributionChartCanvas"></canvas></div>
+                    </div>
+
+                    <div class="cyber-card">
+                        <div class="card-header">
+                            <div class="card-title"><span>🎯</span><span>Top Targeted Brands</span></div>
+                            <span class="card-badge">IMPERSONATION</span>
+                        </div>
+                        <div class="brand-leaderboard-list" id="overviewBrandList"></div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ============================================================
+                 2. URL SCANNER — HERO FEATURE (ANALYZE ANY WEBSITE)
+                 ============================================================ -->
+            <section class="section-pane" id="section-scanner">
+                <div class="section-header-block">
+                    <h2>Analyze Any Website</h2>
+                    <p>Detect phishing, impersonation, and suspicious domain behavior using AI-powered analysis.</p>
+                </div>
+
+                <div class="scanner-hero-container">
+                    <div class="scanner-box-card">
+                        <form class="scanner-form-main" id="scannerMainForm">
+                            <div class="scanner-input-container">
+                                <span class="scanner-protocol-tag">https://</span>
+                                <input type="text" class="scanner-main-input" id="scannerUrlInput" placeholder="example-secure-login.net/verify..." autocomplete="off" spellcheck="false">
+                                
+                                <div class="scanner-input-actions">
+                                    <button type="button" class="scanner-tool-btn" id="pasteUrlBtn">📋 Paste</button>
+                                    <button type="button" class="scanner-tool-btn" id="clearUrlBtn">✕ Clear</button>
+                                    <button type="submit" class="scanner-execute-btn" id="analyzeUrlBtn">
+                                        <span>START AI ANALYSIS</span>
+                                        <span>→</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="quick-preset-row">
+                                <span style="font-size: 11px; color: var(--text-muted);">Example URLs:</span>
+                                <button type="button" class="preset-chip" data-preset="netflix-billing-update.info">netflix-billing-update.info</button>
+                                <button type="button" class="preset-chip" data-preset="paypal-secure-verify.net">paypal-secure-verify.net</button>
+                                <button type="button" class="preset-chip" data-preset="google.com">google.com</button>
+                                <button type="button" class="preset-chip" data-preset="chase-banking-alert.xyz">chase-banking-alert.xyz</button>
+                                <button type="button" class="preset-chip" data-preset="github.com">github.com</button>
+                            </div>
+                        </form>
+
+                        <!-- 11-Step Animated Scan Pipeline Tracker -->
+                        <div class="scan-progress-tracker" id="scanProgressTracker">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <span style="font-size: 12px; font-weight: 700; color: var(--cyan);" id="scanProgressStatusText">⚡ ANALYZING WEBSITE...</span>
+                                <span class="mono" style="font-size: 11px; color: var(--text-muted);" id="scanProgressPercent">0%</span>
+                            </div>
+                            <div class="brand-rank-track">
+                                <div class="brand-rank-bar" id="scanProgressBarFill" style="width: 0%;"></div>
+                            </div>
+                            
+                            <div class="scan-stage-grid">
+                                <div class="scan-stage-item" id="stage-1"><span class="stage-icon">○</span><span>URL Validation</span></div>
+                                <div class="scan-stage-item" id="stage-2"><span class="stage-icon">○</span><span>Domain Analysis</span></div>
+                                <div class="scan-stage-item" id="stage-3"><span class="stage-icon">○</span><span>WHOIS Intelligence</span></div>
+                                <div class="scan-stage-item" id="stage-4"><span class="stage-icon">○</span><span>DNS Analysis</span></div>
+                                <div class="scan-stage-item" id="stage-5"><span class="stage-icon">○</span><span>SSL/TLS Check</span></div>
+                                <div class="scan-stage-item" id="stage-6"><span class="stage-icon">○</span><span>Feature Extraction</span></div>
+                                <div class="scan-stage-item" id="stage-7"><span class="stage-icon">○</span><span>HTML Content Analysis</span></div>
+                                <div class="scan-stage-item" id="stage-8"><span class="stage-icon">○</span><span>Brand Similarity</span></div>
+                                <div class="scan-stage-item" id="stage-9"><span class="stage-icon">○</span><span>Screenshot Analysis</span></div>
+                                <div class="scan-stage-item" id="stage-10"><span class="stage-icon">○</span><span>AI/ML Prediction</span></div>
+                                <div class="scan-stage-item" id="stage-11"><span class="stage-icon">○</span><span>Risk Calculation</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Scan Results Container (Phishing Probability Centerpiece) -->
+                        <div class="scan-result-container" id="scanResultContainer">
+                            <div class="cyber-card" style="border-color: var(--border-medium);">
+                                
+                                <div class="result-header-banner">
+                                    <div class="result-verdict-group">
+                                        <span class="result-status-badge phishing" id="resultVerdictBadge">🔴 Critical Threat</span>
+                                        <div class="result-url-display" id="resultTargetUrl">netflix-billing-update.info</div>
+                                        <div style="font-size: 11px; color: var(--text-muted);" id="resultMetaTimestamp">Classification: PHISHING • AI Confidence: 94.7%</div>
+                                    </div>
+
+                                    <div class="result-score-block">
+                                        <div style="text-align: right;">
+                                            <div style="font-size: 10.5px; color: var(--text-muted); font-family: var(--font-mono);">PHISHING PROBABILITY</div>
+                                            <div class="result-score-numeric" style="color: var(--crimson);" id="resultRiskScoreNum">94.7%</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Probability Contribution Breakdown -->
+                                <div class="factors-table-wrap">
+                                    <h4>Why did PhishGuard give this score?</h4>
+                                    <div class="similarity-dimensions-grid" style="padding: 0; margin-bottom: 16px;">
+                                        <div class="brand-rank-item">
+                                            <div class="brand-rank-meta"><span>URL Lexical Features</span><span class="mono" style="color: var(--crimson);">92%</span></div>
+                                            <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 92%; background: var(--crimson);"></div></div>
+                                        </div>
+                                        <div class="brand-rank-item">
+                                            <div class="brand-rank-meta"><span>Domain Intelligence</span><span class="mono" style="color: var(--crimson);">84%</span></div>
+                                            <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 84%; background: var(--crimson);"></div></div>
+                                        </div>
+                                        <div class="brand-rank-item">
+                                            <div class="brand-rank-meta"><span>WHOIS / Registration Age</span><span class="mono" style="color: var(--amber);">76%</span></div>
+                                            <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 76%; background: var(--amber);"></div></div>
+                                        </div>
+                                        <div class="brand-rank-item">
+                                            <div class="brand-rank-meta"><span>Content Similarity</span><span class="mono" style="color: var(--crimson);">95%</span></div>
+                                            <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 95%; background: var(--crimson);"></div></div>
+                                        </div>
+                                        <div class="brand-rank-item">
+                                            <div class="brand-rank-meta"><span>Visual Similarity</span><span class="mono" style="color: var(--crimson);">91%</span></div>
+                                            <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 91%; background: var(--crimson);"></div></div>
+                                        </div>
+                                        <div class="brand-rank-item">
+                                            <div class="brand-rank-meta"><span>ML Classifier Probability</span><span class="mono" style="color: var(--crimson);">94.7%</span></div>
+                                            <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 94%; background: var(--crimson);"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Signature AI Decision Timeline Visualizer -->
+                                <div class="decision-timeline-container">
+                                    <h4 style="font-size: 13px; font-weight: 700; color: var(--text-primary);">AI Decision Pathway</h4>
+                                    <div class="decision-timeline-nodes">
+                                        <div class="timeline-node illuminated"><div class="timeline-node-circle">1</div><span class="timeline-node-label">Domain</span></div>
+                                        <div class="timeline-node illuminated"><div class="timeline-node-circle">2</div><span class="timeline-node-label">WHOIS</span></div>
+                                        <div class="timeline-node illuminated"><div class="timeline-node-circle">3</div><span class="timeline-node-label">DNS</span></div>
+                                        <div class="timeline-node illuminated"><div class="timeline-node-circle">4</div><span class="timeline-node-label">SSL</span></div>
+                                        <div class="timeline-node illuminated"><div class="timeline-node-circle">5</div><span class="timeline-node-label">Features</span></div>
+                                        <div class="timeline-node illuminated"><div class="timeline-node-circle">6</div><span class="timeline-node-label">Content</span></div>
+                                        <div class="timeline-node illuminated"><div class="timeline-node-circle">7</div><span class="timeline-node-label">Image</span></div>
+                                        <div class="timeline-node illuminated threat"><div class="timeline-node-circle">8</div><span class="timeline-node-label">Brand</span></div>
+                                        <div class="timeline-node illuminated threat"><div class="timeline-node-circle">9</div><span class="timeline-node-label">ML Score</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Detection Factors Grid -->
+                                <div class="factors-table-wrap">
+                                    <h4>Detection Analysis Factors</h4>
+                                    <div class="detection-factors-grid" id="factorsGrid"></div>
+                                </div>
+
+                                <!-- Why was this website flagged? -->
+                                <div class="analysis-explanation-card" id="explanationCard">
+                                    <h4><span>🔍</span><span>Why did PhishGuard flag this website?</span></h4>
+                                    <ul class="explanation-bullets-list" id="explanationBullets"></ul>
+                                </div>
+
+                                <!-- Security Recommendation -->
+                                <div class="recommendation-banner" id="recommendationBanner">
+                                    <div class="rec-left">
+                                        <div class="rec-icon">⚠️</div>
+                                        <div>
+                                            <div class="rec-title" id="recTitle">Recommended Action: Critical Warning</div>
+                                            <div class="rec-desc" id="recDesc">Do not enter credentials or sensitive information on this website.</div>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 8px;">
+                                        <button type="button" class="topbar-action-btn" onclick="setActiveSection('reports')">📑 Generate Report</button>
+                                        <button type="button" class="topbar-action-btn" onclick="setActiveSection('comparison')">🔬 Compare Clones</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ============================================================
+                 3. NEWLY REGISTERED DOMAIN (NRD) MONITOR
+                 ============================================================ -->
+            <section class="section-pane" id="section-nrd">
+                <div class="section-header-block">
+                    <h2>Newly Registered Domain Intelligence</h2>
+                    <p>Continuous monitoring of newly registered domains (NRDs) within their high-risk 0–30 day inception window.</p>
+                </div>
+
+                <div class="nrd-kpi-row">
+                    <div class="kpi-card">
+                        <div class="kpi-main-val">1,248</div>
+                        <div class="kpi-label">Domains Analyzed (24h)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-main-val" style="color: var(--amber);">86</div>
+                        <div class="kpi-label">High-Risk NRD Domains</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-main-val" style="color: var(--crimson);">23</div>
+                        <div class="kpi-label">Probable Phishing Domains</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-main-val" style="color: var(--purple);">14</div>
+                        <div class="kpi-label">Brand Impersonation Attempts</div>
+                    </div>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-header">
+                        <div class="card-title"><span>⏱️</span><span>Live NRD Inception Stream</span></div>
+                        <span class="card-badge live">MONITORED REGISTRARS</span>
+                    </div>
+                    <div class="table-responsive-box">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Domain</th>
+                                    <th>Registration Age</th>
+                                    <th>Registrar</th>
+                                    <th>TLD</th>
+                                    <th>Brand Match</th>
+                                    <th>Risk Score</th>
+                                    <th>AI Probability</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="domain-cell-text">netflix-billing-update.info</td>
+                                    <td class="mono" style="color: var(--crimson);">2 Days</td>
+                                    <td>NameCheap Inc.</td>
+                                    <td>.info</td>
+                                    <td>NETFLIX</td>
+                                    <td class="mono" style="color: var(--crimson); font-weight: 700;">94/100</td>
+                                    <td class="mono">94.7%</td>
+                                    <td><span class="severity-pill critical">PHISHING</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="domain-cell-text">paypal-secure-verify.net</td>
+                                    <td class="mono" style="color: var(--crimson);">4 Days</td>
+                                    <td>PDR Ltd.</td>
+                                    <td>.net</td>
+                                    <td>PAYPAL</td>
+                                    <td class="mono" style="color: var(--crimson); font-weight: 700;">98/100</td>
+                                    <td class="mono">98.2%</td>
+                                    <td><span class="severity-pill critical">PHISHING</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="domain-cell-text">chase-banking-alert.xyz</td>
+                                    <td class="mono" style="color: var(--amber);">8 Days</td>
+                                    <td>Hostinger UAB</td>
+                                    <td>.xyz</td>
+                                    <td>CHASE</td>
+                                    <td class="mono" style="color: var(--amber); font-weight: 700;">78/100</td>
+                                    <td class="mono">78.4%</td>
+                                    <td><span class="severity-pill warning">SUSPICIOUS</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="domain-cell-text">acme-analytics-corp.tech</td>
+                                    <td class="mono" style="color: var(--emerald);">12 Days</td>
+                                    <td>GoDaddy LLC</td>
+                                    <td>.tech</td>
+                                    <td>None</td>
+                                    <td class="mono" style="color: var(--emerald); font-weight: 700;">14/100</td>
+                                    <td class="mono">14.0%</td>
+                                    <td><span class="severity-pill safe">SAFE</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 4. AI ANALYSIS PAGE
+                 ============================================================ -->
+            <section class="section-pane" id="section-ai-analysis">
+                <div class="section-header-block">
+                    <h2>AI & Machine Learning Analysis</h2>
+                    <p>Deep inspection of the 12-feature vector Random Forest classifier and neural feature weights.</p>
+                </div>
+
+                <div class="cyber-card" style="margin-bottom: 22px;">
+                    <div class="card-header">
+                        <div class="card-title"><span>🧠</span><span>Model Architecture & Performance</span></div>
+                        <span class="card-badge live">RandomForest (Scikit-Learn)</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px;">
+                            <div class="matrix-cell">
+                                <div class="matrix-cell-val" style="color: var(--cyan);">96.8%</div>
+                                <div class="matrix-cell-label">Model Accuracy</div>
+                            </div>
+                            <div class="matrix-cell">
+                                <div class="matrix-cell-val" style="color: var(--emerald);">97.2%</div>
+                                <div class="matrix-cell-label">Precision Score</div>
+                            </div>
+                            <div class="matrix-cell">
+                                <div class="matrix-cell-val" style="color: var(--purple);">96.4%</div>
+                                <div class="matrix-cell-label">Recall Rate</div>
+                            </div>
+                            <div class="matrix-cell">
+                                <div class="matrix-cell-val" style="color: var(--blue);">96.8%</div>
+                                <div class="matrix-cell-label">F1-Score</div>
+                            </div>
+                        </div>
+
+                        <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 12px;">Feature Importance Weighting</h4>
+                        <div style="display: flex; flex-direction: column; gap: 10px;" id="featureWeightsList"></div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 5. BRAND IMPERSONATION DETECTION
+                 ============================================================ -->
+            <section class="section-pane" id="section-impersonation">
+                <div class="section-header-block">
+                    <h2>Brand Impersonation Detection</h2>
+                    <p>Detect deceptive spoofing attempts against globally recognized brand perimeters.</p>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-header">
+                        <div class="card-title"><span>🎭</span><span>Impersonation Analysis Summary</span></div>
+                        <span class="card-badge live" id="impersonationIndexBadge">94% IMPERSONATION INDEX</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="padding: 16px; border-radius: var(--radius-sm); background: rgba(255, 51, 102, 0.05); border: 1px solid rgba(255, 51, 102, 0.2); margin-bottom: 20px;" id="impersonationAlertBox">
+                            <div style="font-size: 14px; font-weight: 800; color: var(--crimson);" id="impersonationAlertTitle">🚨 Possible Brand Impersonation Detected: NETFLIX</div>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;" id="impersonationAlertDesc">
+                                Target domain reproduces Netflix layout schemes, credential harvesting forms, and brand tokens with 94.7% AI similarity confidence.
+                            </p>
+                        </div>
+
+                        <div class="similarity-dimensions-grid" style="padding: 0;">
+                            <div class="brand-rank-item">
+                                <div class="brand-rank-meta"><span>Brand Name Similarity</span><span class="mono" style="color: var(--crimson);" id="impersonationBrandNameVal">96%</span></div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" id="impersonationBrandNameBar" style="width: 96%; background: var(--crimson);"></div></div>
+                            </div>
+                            <div class="brand-rank-item">
+                                <div class="brand-rank-meta"><span>Logo Similarity</span><span class="mono" style="color: var(--crimson);" id="impersonationLogoVal">98%</span></div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" id="impersonationLogoBar" style="width: 98%; background: var(--crimson);"></div></div>
+                            </div>
+                            <div class="brand-rank-item">
+                                <div class="brand-rank-meta"><span>Color Palette Similarity</span><span class="mono" style="color: var(--crimson);" id="impersonationColorVal">89%</span></div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" id="impersonationColorBar" style="width: 89%; background: var(--crimson);"></div></div>
+                            </div>
+                            <div class="brand-rank-item">
+                                <div class="brand-rank-meta"><span>Login Page Similarity</span><span class="mono" style="color: var(--crimson);" id="impersonationLoginVal">95%</span></div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" id="impersonationLoginBar" style="width: 95%; background: var(--crimson);"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 6. WEBSITE COMPARISON (VISUAL SCANNING LAB)
+                 ============================================================ -->
+            <section class="section-pane" id="section-comparison">
+                <div class="section-header-block">
+                    <h2>Website Comparison Lab</h2>
+                    <p>Side-by-side comparative inspection with real-time laser differential scanning.</p>
+                </div>
+
+                <div class="comparison-dual-grid">
+                    <div class="preview-target-card">
+                        <div class="preview-header-meta">
+                            <span style="font-size: 12.5px; font-weight: 700; color: var(--emerald);">✓ Legitimate Reference Domain</span>
+                            <span class="factor-status-pill safe">OFFICIAL ROOT</span>
+                        </div>
+                        <div class="preview-mockup-frame">
+                            <div class="mockup-logo-pill" style="background: rgba(0, 245, 160, 0.15); color: var(--emerald);" id="refBrandLogo">🎬</div>
+                            <div style="font-weight: 700; font-size: 14px;" id="refBrandName">Netflix Inc. (Official)</div>
+                            <div class="mono" style="font-size: 11.5px; color: var(--text-muted);" id="refBrandUrl">https://www.netflix.com</div>
+                            <div style="font-size: 10.5px; color: var(--emerald);" id="refBrandCert">DigiCert EV TLS • Cloudflare Global CDN</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-target-card" style="border-color: rgba(255, 51, 102, 0.3);" id="scannedCardWrap">
+                        <div class="preview-header-meta">
+                            <span style="font-size: 12.5px; font-weight: 700; color: var(--crimson);" id="scannedHeaderTitle">🚨 Scanned Candidate Website</span>
+                            <span class="factor-status-pill critical" id="scannedHeaderStatus">SPOOFED CLONE</span>
+                        </div>
+                        <div class="preview-mockup-frame" style="background: rgba(255, 51, 102, 0.04);">
+                            <div class="mockup-logo-pill" style="background: rgba(255, 51, 102, 0.15); color: var(--crimson);" id="scannedBrandLogo">⚠️</div>
+                            <div style="font-weight: 700; font-size: 14px;" id="scannedBrandName">Impersonated Netflix Login Clone</div>
+                            <div class="mono" style="font-size: 11.5px; color: var(--crimson);" id="scannedBrandUrl">https://netflix-billing-update.info</div>
+                            <div style="font-size: 10.5px; color: var(--crimson);" id="scannedBrandSecurity">Self-Signed / Suspicious Free CA</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 7. CONTENT & HTML STRUCTURE ANALYSIS
+                 ============================================================ -->
+            <section class="section-pane" id="section-content">
+                <div class="section-header-block">
+                    <h2>Website Content & HTML Structure Analysis</h2>
+                    <p>Deep DOM inspection, form field telemetry, and credential harvesting script detection.</p>
+                </div>
+
+                <div class="content-analysis-grid" id="contentAnalysisGrid">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 8. IMAGE ANALYSIS / VISUAL SIMILARITY LAB
+                 ============================================================ -->
+            <section class="section-pane" id="section-image-lab">
+                <div class="section-header-block">
+                    <h2>Visual Similarity Lab</h2>
+                    <p>Computer vision metric comparisons across logo fidelity, color histograms, and typography.</p>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-header">
+                        <div class="card-title"><span>🖼️</span><span>Visual Distance Index</span></div>
+                        <span class="card-badge live" id="visualSimIndexBadge">VISUAL SIMILARITY: 93.4%</span>
+                    </div>
+                    <div class="similarity-dimensions-grid">
+                        <div class="brand-rank-item">
+                            <div class="brand-rank-meta"><span>Logo Similarity</span><span class="mono" style="color: var(--crimson);" id="visualLogoVal">97%</span></div>
+                            <div class="brand-rank-track"><div class="brand-rank-bar" id="visualLogoBar" style="width: 97%; background: var(--crimson);"></div></div>
+                        </div>
+                        <div class="brand-rank-item">
+                            <div class="brand-rank-meta"><span>Layout Similarity</span><span class="mono" style="color: var(--crimson);" id="visualLayoutVal">92%</span></div>
+                            <div class="brand-rank-track"><div class="brand-rank-bar" id="visualLayoutBar" style="width: 92%; background: var(--crimson);"></div></div>
+                        </div>
+                        <div class="brand-rank-item">
+                            <div class="brand-rank-meta"><span>Color Palette Similarity</span><span class="mono" style="color: var(--crimson);" id="visualColorVal">89%</span></div>
+                            <div class="brand-rank-track"><div class="brand-rank-bar" id="visualColorBar" style="width: 89%; background: var(--crimson);"></div></div>
+                        </div>
+                        <div class="brand-rank-item">
+                            <div class="brand-rank-meta"><span>Typography Similarity</span><span class="mono" style="color: var(--crimson);" id="visualTypoVal">87%</span></div>
+                            <div class="brand-rank-track"><div class="brand-rank-bar" id="visualTypoBar" style="width: 87%; background: var(--crimson);"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 9. GLOBAL THREAT MAP
+                 ============================================================ -->
+            <section class="section-pane" id="section-map">
+                <div class="section-header-block">
+                    <h2>Global Phishing Activity Map</h2>
+                    <p>Geographic threat origin surveillance, active command & control distribution, and real-time interception telemetry.</p>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-header">
+                        <div class="card-title"><span>🌐</span><span>World Phishing Origin Density & Attack Vectors</span></div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="card-badge live">LIVE SOC STREAM</span>
+                            <span class="card-badge demo" id="mapActiveThreatsBadge">48 ACTIVE HUBS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="map-card-wrapper">
+                        <!-- Interactive SVG Map with Detailed Continents & Animated Threat Beacons -->
+                        <div class="svg-world-map-wrap" id="worldMapWrap">
+                            <svg class="svg-world-map" viewBox="0 0 1000 500" id="globalThreatSvg">
+                                <defs>
+                                    <!-- Radial Gradients for Beacons -->
+                                    <radialGradient id="glowCrimson" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#ff3366" stop-opacity="1"/>
+                                        <stop offset="100%" stop-color="#ff3366" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#00f2fe" stop-opacity="1"/>
+                                        <stop offset="100%" stop-color="#00f2fe" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <radialGradient id="glowAmber" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#ffb703" stop-opacity="1"/>
+                                        <stop offset="100%" stop-color="#ffb703" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Coordinate Grid & Equator -->
+                                <g class="map-geo-grid">
+                                    <line x1="0" y1="125" x2="1000" y2="125"/>
+                                    <line x1="0" y1="250" x2="1000" y2="250" class="map-equator"/>
+                                    <line x1="0" y1="375" x2="1000" y2="375"/>
+                                    
+                                    <line x1="160" y1="0" x2="160" y2="500"/>
+                                    <line x1="330" y1="0" x2="330" y2="500"/>
+                                    <line x1="500" y1="0" x2="500" y2="500"/>
+                                    <line x1="670" y1="0" x2="670" y2="500"/>
+                                    <line x1="840" y1="0" x2="840" y2="500"/>
+                                </g>
+
+                                <!-- Continent Landmass Paths -->
+                                <g id="mapContinentsGroup">
+                                    <!-- North America -->
+                                    <path class="map-continent-path threat-high" data-region="North America" data-density="32%" data-attacks="4,820/hr" data-targets="Banking, Streaming" d="M 90,65 L 125,50 L 165,55 L 205,60 L 240,90 L 275,100 L 310,125 L 295,155 L 265,180 L 260,220 L 230,240 L 210,215 L 180,220 L 160,180 L 135,145 L 105,105 Z"/>
+                                    <!-- Alaska -->
+                                    <path class="map-continent-path" data-region="Alaska" data-density="2%" data-attacks="140/hr" data-targets="Cloud Infrastructure" d="M 55,80 L 90,65 L 110,80 L 85,110 L 60,100 Z"/>
+                                    <!-- Greenland -->
+                                    <path class="map-continent-path" data-region="Greenland" data-density="1%" data-attacks="60/hr" data-targets="DNS Relays" d="M 330,40 L 380,35 L 400,70 L 365,100 L 335,80 Z"/>
+                                    <!-- Central America -->
+                                    <path class="map-continent-path" data-region="Central America" data-density="5%" data-attacks="620/hr" data-targets="Telecom, E-Commerce" d="M 200,220 L 235,230 L 260,265 L 280,285 L 260,295 L 240,270 L 200,240 Z"/>
+
+                                    <!-- South America -->
+                                    <path class="map-continent-path" data-region="South America" data-density="7%" data-attacks="890/hr" data-targets="Financial Services, Crypto" d="M 265,290 L 310,285 L 355,315 L 385,355 L 365,410 L 325,475 L 295,480 L 280,420 L 270,345 Z"/>
+
+                                    <!-- Europe -->
+                                    <path class="map-continent-path threat-high" data-region="Europe" data-density="21%" data-attacks="2,800/hr" data-targets="Enterprise SaaS, Payment Gateways" d="M 455,120 L 480,110 L 535,110 L 555,145 L 530,180 L 490,190 L 455,180 L 460,145 Z"/>
+                                    <!-- UK & Ireland -->
+                                    <path class="map-continent-path threat-high" data-region="United Kingdom" data-density="12%" data-attacks="1,680/hr" data-targets="Gov Portals, Banking" d="M 442,115 L 462,110 L 456,140 L 439,143 Z M 426,123 L 436,120 L 432,140 L 422,135 Z"/>
+                                    <!-- Scandinavia -->
+                                    <path class="map-continent-path" data-region="Scandinavia" data-density="4%" data-attacks="480/hr" data-targets="Healthcare, Public Sector" d="M 495,60 L 530,53 L 545,93 L 515,115 L 490,95 Z"/>
+
+                                    <!-- Africa -->
+                                    <path class="map-continent-path" data-region="Africa" data-density="5%" data-attacks="630/hr" data-targets="Mobile Money, Social Media" d="M 450,220 L 545,210 L 590,255 L 600,310 L 565,410 L 525,435 L 495,375 L 460,295 L 445,250 Z"/>
+                                    <!-- Madagascar -->
+                                    <path class="map-continent-path" data-region="Madagascar" data-density="1%" data-attacks="90/hr" data-targets="Telecom" d="M 610,365 L 625,360 L 615,410 L 600,400 Z"/>
+
+                                    <!-- Asia & Middle East -->
+                                    <path class="map-continent-path threat-high" data-region="Northern Asia / Russia" data-density="11%" data-attacks="1,450/hr" data-targets="Command & Control, Exploits" d="M 550,85 L 665,65 L 785,60 L 895,75 L 910,110 L 845,140 L 745,130 L 655,135 L 560,120 Z"/>
+                                    <path class="map-continent-path" data-region="Middle East" data-density="8%" data-attacks="980/hr" data-targets="Energy Sector, Financial" d="M 550,190 L 620,185 L 640,235 L 595,255 L 555,230 Z"/>
+                                    <path class="map-continent-path threat-high" data-region="East Asia (China/Japan)" data-density="15%" data-attacks="1,980/hr" data-targets="E-Commerce, Cloud Providers" d="M 650,135 L 765,130 L 845,145 L 870,190 L 845,245 L 780,260 L 725,215 L 645,190 Z"/>
+                                    <path class="map-continent-path threat-high" data-region="India / South Asia" data-density="18%" data-attacks="2,450/hr" data-targets="UPI, Tax Services, Banking" d="M 665,215 L 730,210 L 745,265 L 720,320 L 690,275 Z"/>
+                                    <path class="map-continent-path" data-region="Japan" data-density="6%" data-attacks="780/hr" data-targets="Logistics, Gaming" d="M 875,135 L 895,155 L 880,195 L 865,170 Z"/>
+                                    <path class="map-continent-path" data-region="Southeast Asia" data-density="9%" data-attacks="1,150/hr" data-targets="Payment Wallets, Travel" d="M 765,255 L 805,250 L 825,310 L 785,325 L 750,290 Z M 790,335 L 850,330 L 880,365 L 820,380 Z"/>
+
+                                    <!-- Australia & Oceania -->
+                                    <path class="map-continent-path" data-region="Australia" data-density="4%" data-attacks="520/hr" data-targets="Retail, Superannuation" d="M 810,385 L 900,375 L 930,430 L 885,475 L 825,460 L 795,420 Z"/>
+                                    <path class="map-continent-path" data-region="New Zealand" data-density="1%" data-attacks="120/hr" data-targets="Gov Portals" d="M 945,460 L 960,455 L 950,490 L 935,480 Z"/>
+                                </g>
+
+                                <!-- Flowing Cyber Attack Vectors (Animated Arcs) -->
+                                <g id="attackArcsGroup">
+                                    <!-- India to US-East -->
+                                    <path class="attack-line-arc" d="M 710,260 Q 480,70 255,160"/>
+                                    <!-- East Asia to US-West -->
+                                    <path class="attack-line-arc" d="M 835,210 Q 510,40 160,150"/>
+                                    <!-- Eastern Europe to UK -->
+                                    <path class="attack-line-arc secondary" d="M 580,135 Q 515,95 450,125"/>
+                                    <!-- South America to US-East -->
+                                    <path class="attack-line-arc secondary" d="M 330,350 Q 275,250 255,160"/>
+                                    <!-- West Africa to Frankfurt -->
+                                    <path class="attack-line-arc" d="M 495,270 Q 490,195 500,145"/>
+                                    <!-- SE Asia to Australia -->
+                                    <path class="attack-line-arc secondary" d="M 800,310 Q 820,350 850,420"/>
+                                </g>
+
+                                <!-- Interactive Threat Beacon Nodes -->
+                                <g id="threatBeaconsGroup">
+                                    <!-- US East (Ashburn / DC) -->
+                                    <g class="threat-beacon-group" data-hub="US-East (Ashburn)" data-volume="4,820/hr" data-risk="98.2%" data-status="CRITICAL">
+                                        <circle cx="255" cy="160" r="14" class="beacon-ping"/>
+                                        <circle cx="255" cy="160" r="14" class="beacon-ping delay-1"/>
+                                        <circle cx="255" cy="160" r="5" class="beacon-core"/>
+                                        <text x="265" y="155" fill="#f8fafc" font-size="10" font-family="var(--font-mono)" font-weight="700">US-EAST (32%)</text>
+                                    </g>
+
+                                    <!-- US West (Silicon Valley) -->
+                                    <g class="threat-beacon-group" data-hub="US-West (San Jose)" data-volume="2,940/hr" data-risk="94.5%" data-status="CRITICAL">
+                                        <circle cx="160" cy="150" r="12" class="beacon-ping"/>
+                                        <circle cx="160" cy="150" r="4.5" class="beacon-core"/>
+                                        <text x="95" y="145" fill="#f8fafc" font-size="9" font-family="var(--font-mono)" font-weight="700">US-WEST</text>
+                                    </g>
+
+                                    <!-- UK (London) -->
+                                    <g class="threat-beacon-group" data-hub="UK (London)" data-volume="1,680/hr" data-risk="88.0%" data-status="HIGH">
+                                        <circle cx="450" cy="125" r="10" class="beacon-ping warning"/>
+                                        <circle cx="450" cy="125" r="4" class="beacon-core warning"/>
+                                        <text x="400" y="115" fill="#f8fafc" font-size="9" font-family="var(--font-mono)" font-weight="700">LONDON (12%)</text>
+                                    </g>
+
+                                    <!-- Germany (Frankfurt) -->
+                                    <g class="threat-beacon-group" data-hub="EU-Central (Frankfurt)" data-volume="1,120/hr" data-risk="82.4%" data-status="HIGH">
+                                        <circle cx="500" cy="145" r="10" class="beacon-ping warning"/>
+                                        <circle cx="500" cy="145" r="4" class="beacon-core warning"/>
+                                        <text x="510" y="140" fill="#f8fafc" font-size="9" font-family="var(--font-mono)" font-weight="700">FRANKFURT (9%)</text>
+                                    </g>
+
+                                    <!-- India (Mumbai / Delhi) -->
+                                    <g class="threat-beacon-group" data-hub="Asia-South (Mumbai/Delhi)" data-volume="2,450/hr" data-risk="96.8%" data-status="CRITICAL">
+                                        <circle cx="710" cy="260" r="14" class="beacon-ping"/>
+                                        <circle cx="710" cy="260" r="14" class="beacon-ping delay-1"/>
+                                        <circle cx="710" cy="260" r="5" class="beacon-core"/>
+                                        <text x="722" y="265" fill="#f8fafc" font-size="10" font-family="var(--font-mono)" font-weight="700">INDIA (18%)</text>
+                                    </g>
+
+                                    <!-- East Asia (Tokyo / Shanghai) -->
+                                    <g class="threat-beacon-group" data-hub="East-Asia (Tokyo/Shanghai)" data-volume="1,980/hr" data-risk="91.2%" data-status="HIGH">
+                                        <circle cx="845" cy="190" r="12" class="beacon-ping"/>
+                                        <circle cx="845" cy="190" r="4.5" class="beacon-core"/>
+                                        <text x="855" y="185" fill="#f8fafc" font-size="9" font-family="var(--font-mono)" font-weight="700">TOKYO (15%)</text>
+                                    </g>
+
+                                    <!-- South America (São Paulo) -->
+                                    <g class="threat-beacon-group" data-hub="LATAM (São Paulo)" data-volume="890/hr" data-risk="79.5%" data-status="MODERATE">
+                                        <circle cx="330" cy="370" r="9" class="beacon-ping info"/>
+                                        <circle cx="330" cy="370" r="3.5" class="beacon-core info"/>
+                                        <text x="340" y="375" fill="#f8fafc" font-size="9" font-family="var(--font-mono)" font-weight="700">SÃO PAULO (7%)</text>
+                                    </g>
+
+                                    <!-- Australia (Sydney) -->
+                                    <g class="threat-beacon-group" data-hub="Oceania (Sydney)" data-volume="520/hr" data-risk="65.0%" data-status="MODERATE">
+                                        <circle cx="890" cy="430" r="8" class="beacon-ping info"/>
+                                        <circle cx="890" cy="430" r="3.5" class="beacon-core info"/>
+                                        <text x="825" y="445" fill="#f8fafc" font-size="9" font-family="var(--font-mono)" font-weight="700">SYDNEY (4%)</text>
+                                    </g>
+                                </g>
+                            </svg>
+
+                            <!-- Floating Map Telemetry Tooltip -->
+                            <div class="map-floating-tooltip" id="mapTooltip"></div>
+                        </div>
+
+                        <!-- Regional Velocity Stats Panel -->
+                        <div class="map-stats-panel">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                <h4 style="font-size: 13px; font-weight: 700;">Regional Attack Velocity</h4>
+                                <span class="mono" style="font-size: 10px; color: var(--cyan);">LIVE</span>
+                            </div>
+
+                            <div class="brand-rank-item" data-map-target="US-East (Ashburn)" style="cursor: pointer;" title="Filter US-East Telemetry">
+                                <div class="brand-rank-meta">
+                                    <span style="font-weight: 600;">United States (US-East & West)</span>
+                                    <span class="mono" style="color: var(--crimson); font-weight: 700;">32% • 4,820/hr</span>
+                                </div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 32%; background: var(--crimson);"></div></div>
+                            </div>
+
+                            <div class="brand-rank-item" data-map-target="Asia-South (Mumbai/Delhi)" style="cursor: pointer;" title="Filter India Telemetry">
+                                <div class="brand-rank-meta">
+                                    <span style="font-weight: 600;">Asia / India</span>
+                                    <span class="mono" style="color: var(--crimson); font-weight: 700;">18% • 2,450/hr</span>
+                                </div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 18%; background: var(--crimson);"></div></div>
+                            </div>
+
+                            <div class="brand-rank-item" data-map-target="East-Asia (Tokyo/Shanghai)" style="cursor: pointer;" title="Filter East Asia Telemetry">
+                                <div class="brand-rank-meta">
+                                    <span style="font-weight: 600;">East Asia / Japan</span>
+                                    <span class="mono" style="color: var(--amber); font-weight: 700;">15% • 1,980/hr</span>
+                                </div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 15%; background: var(--amber);"></div></div>
+                            </div>
+
+                            <div class="brand-rank-item" data-map-target="UK (London)" style="cursor: pointer;" title="Filter UK Telemetry">
+                                <div class="brand-rank-meta">
+                                    <span style="font-weight: 600;">United Kingdom</span>
+                                    <span class="mono" style="color: var(--cyan); font-weight: 700;">12% • 1,680/hr</span>
+                                </div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 12%; background: var(--cyan);"></div></div>
+                            </div>
+
+                            <div class="brand-rank-item" data-map-target="EU-Central (Frankfurt)" style="cursor: pointer;" title="Filter Germany Telemetry">
+                                <div class="brand-rank-meta">
+                                    <span style="font-weight: 600;">Germany / EU Central</span>
+                                    <span class="mono" style="color: var(--cyan); font-weight: 700;">9% • 1,120/hr</span>
+                                </div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 9%; background: var(--cyan);"></div></div>
+                            </div>
+
+                            <div class="brand-rank-item" data-map-target="LATAM (São Paulo)" style="cursor: pointer;" title="Filter LATAM Telemetry">
+                                <div class="brand-rank-meta">
+                                    <span style="font-weight: 600;">Latin America / Brazil</span>
+                                    <span class="mono" style="color: #c084fc; font-weight: 700;">7% • 890/hr</span>
+                                </div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 7%; background: #a855f7;"></div></div>
+                            </div>
+
+                            <div class="brand-rank-item" data-map-target="Oceania (Sydney)" style="cursor: pointer;" title="Filter Australia Telemetry">
+                                <div class="brand-rank-meta">
+                                    <span style="font-weight: 600;">Australia & Oceania</span>
+                                    <span class="mono" style="color: var(--emerald); font-weight: 700;">4% • 520/hr</span>
+                                </div>
+                                <div class="brand-rank-track"><div class="brand-rank-bar" style="width: 4%; background: var(--emerald);"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Attack Feed Stream Footer -->
+                    <div style="padding: 10px 18px; background: var(--bg-surface-elevated); border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; flex-wrap: wrap; gap: 8px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="pulse-dot"></span>
+                            <span style="font-weight: 700; color: var(--text-primary);">LIVE C2 INTERCEPT:</span>
+                            <span class="mono" id="mapLiveTickerText" style="color: var(--cyan);">[14:48:12] US-East neutralized netflix-billing-update.info (Score: 98.2%)</span>
+                        </div>
+                        <button type="button" class="topbar-action-btn" style="height: 24px; font-size: 10.5px;" onclick="setActiveSection('threat')">View Threat Intel →</button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 10. THREAT INTELLIGENCE FEED
+                 ============================================================ -->
+            <section class="section-pane" id="section-threat">
+                <div class="section-header-block">
+                    <h2>Threat Intelligence Database</h2>
+                    <p>Live registry of newly registered domains (NRDs) and flagged phishing campaigns.</p>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-header">
+                        <div class="card-title"><span>🚨</span><span>Active Intercepted Threats</span></div>
+                        <input type="text" class="topbar-search-input" id="threatFilterInput" placeholder="Filter threat domain...">
+                    </div>
+                    <div class="table-responsive-box">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Target Domain</th>
+                                    <th>Threat Type</th>
+                                    <th>Severity</th>
+                                    <th>Confidence</th>
+                                    <th>Domain Age</th>
+                                    <th>Jurisdiction</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="threatTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 11. SCAN HISTORY
+                 ============================================================ -->
+            <section class="section-pane" id="section-history">
+                <div class="section-header-block">
+                    <h2>Scan History & Audit Log</h2>
+                    <p>Historical record of website evaluations performed across your SOC sessions.</p>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-header">
+                        <div class="card-title"><span>📜</span><span>Historical Scan Records (<span id="historyTotalCount">0</span>)</span></div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" class="topbar-action-btn" id="exportHistoryCsvBtn">📥 Export CSV</button>
+                            <button type="button" class="topbar-action-btn" id="clearHistoryBtn" style="color: var(--crimson);">🗑️ Clear Log</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive-box">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Scanned URL</th>
+                                    <th>Verdict</th>
+                                    <th>Risk Score</th>
+                                    <th>Confidence</th>
+                                    <th>Timestamp</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 12. BATCH SCANNER
+                 ============================================================ -->
+            <section class="section-pane" id="section-batch">
+                <div class="section-header-block">
+                    <h2>Bulk Multi-URL Scanner</h2>
+                    <p>Batch evaluate up to 100 domains simultaneously using vectorized ML inference.</p>
+                </div>
+
+                <div class="cyber-card" style="margin-bottom: 22px;">
+                    <div class="card-header">
+                        <div class="card-title"><span>⚡</span><span>Enter URLs (One per line)</span></div>
+                        <button type="button" class="topbar-action-btn" id="loadSampleBatchBtn">💡 Load Sample Set</button>
+                    </div>
+                    <div class="card-body">
+                        <textarea class="scanner-main-input" id="batchTextarea" rows="6" placeholder="https://paypal-verify-alert.net&#10;https://microsoft-login-update.top&#10;https://google.com" style="width: 100%; border: 1px solid var(--border-medium); border-radius: var(--radius-sm); padding: 12px; resize: vertical;"></textarea>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                            <span style="font-size: 12px; color: var(--text-muted);" id="batchCountBadge">0 URLs detected</span>
+                            <button type="button" class="scanner-execute-btn" id="runBatchScanBtn">Run Batch Analysis →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cyber-card" id="batchResultsCard" style="display: none;">
+                    <div class="card-header"><div class="card-title">Batch Results</div><span class="card-badge live">Completed</span></div>
+                    <div class="table-responsive-box">
+                        <table class="cyber-table">
+                            <thead><tr><th>Domain</th><th>Verdict</th><th>Risk Score</th><th>Confidence</th></tr></thead>
+                            <tbody id="batchTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 13. SECURITY REPORTS
+                 ============================================================ -->
+            <section class="section-pane" id="section-reports">
+                <div class="section-header-block">
+                    <h2>Security Reports</h2>
+                    <p>Formal security intelligence dossiers for stakeholders and incident response teams.</p>
+                </div>
+
+                <div class="report-dossier-sheet">
+                    <div class="report-header-section">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div class="brand-mark" style="width: 30px; height: 30px;">🛡️</div>
+                                <span style="font-size: 17px; font-weight: 800;">PHISHGUARD SECURITY DOSSIER</span>
+                            </div>
+                            <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Incident Investigation & Threat Intelligence Document</div>
+                        </div>
+
+                        <button type="button" class="scanner-execute-btn" onclick="window.print()">
+                            <span>🖨️ Print / Download PDF</span>
+                        </button>
+                    </div>
+
+                    <div class="report-meta-grid">
+                        <div class="report-meta-box">
+                            <div class="report-meta-title">Target Evaluated</div>
+                            <div class="report-meta-val mono" id="reportDomainVal">netflix-billing-update.info</div>
+                        </div>
+                        <div class="report-meta-box">
+                            <div class="report-meta-title">AI Prediction Verdict</div>
+                            <div class="report-meta-val" style="color: var(--crimson);" id="reportVerdictVal">HIGH RISK PHISHING</div>
+                        </div>
+                        <div class="report-meta-box">
+                            <div class="report-meta-title">Composite Risk Score</div>
+                            <div class="report-meta-val mono" style="color: var(--crimson);" id="reportScoreVal">94.7% / 100</div>
+                        </div>
+                    </div>
+
+                    <div style="padding: 14px; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 20px;">
+                        <h4 style="font-size: 12.5px; font-weight: 700; margin-bottom: 6px;">Executive Summary & Finding</h4>
+                        <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.6;" id="reportExecSummary">
+                            PhishGuard AI Ensemble analyzed target domain "netflix-billing-update.info" and confirmed high-risk deceptive brand impersonation targeting Netflix Inc. The domain exhibits suspicious entropy, unverified TLS certificates, and credential harvesting patterns. Immediate DNS blacklisting is recommended.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 14. EXPORT CENTER
+                 ============================================================ -->
+            <section class="section-pane" id="section-export-center">
+                <div class="section-header-block">
+                    <h2>Export Center</h2>
+                    <p>Export scan telemetry and incident investigation logs in multi-format industry standards.</p>
+                </div>
+
+                <div class="export-grid-cards">
+                    <div class="export-action-card" onclick="window.print()">
+                        <div class="export-card-icon">📄</div>
+                        <div class="export-card-title">Print / PDF Report</div>
+                        <div class="export-card-desc">Generate print-ready formatted incident response document.</div>
+                    </div>
+
+                    <div class="export-action-card" id="exportCenterCsvBtn">
+                        <div class="export-card-icon">📊</div>
+                        <div class="export-card-title">Export CSV Dataset</div>
+                        <div class="export-card-desc">Download tabular telemetry for spreadsheet and SIEM analysis.</div>
+                    </div>
+
+                    <div class="export-action-card" id="exportCenterJsonBtn">
+                        <div class="export-card-icon">📦</div>
+                        <div class="export-card-title">Export JSON Schema</div>
+                        <div class="export-card-desc">Structured machine-readable threat intelligence payload.</div>
+                    </div>
+
+                    <div class="export-action-card" onclick="setActiveSection('reports')">
+                        <div class="export-card-icon">🛡️</div>
+                        <div class="export-card-title">Full Dossier View</div>
+                        <div class="export-card-desc">Interactive executive security briefing document.</div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 15. NOTIFICATIONS CENTER
+                 ============================================================ -->
+            <section class="section-pane" id="section-notifications">
+                <div class="section-header-block">
+                    <h2>Notification & Alert Center</h2>
+                    <p>Real-time security event feed and critical threat alerts.</p>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-header">
+                        <div class="card-title">Security Notifications</div>
+                        <button type="button" class="topbar-action-btn" id="markAllReadBtn">✓ Mark All as Read</button>
+                    </div>
+                    <div class="card-body" id="notificationsList"></div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 16. SETTINGS
+                 ============================================================ -->
+            <section class="section-pane" id="section-settings">
+                <div class="section-header-block">
+                    <h2>Platform Settings</h2>
+                    <p>Configure detection sensitivity, threat alert thresholds, and security preferences.</p>
+                </div>
+
+                <div class="cyber-card" style="max-width: 760px;">
+                    <div class="card-header"><div class="card-title">Detection & Analysis Configuration</div></div>
+                    <div class="card-body" style="display: flex; flex-direction: column; gap: 18px;">
+                        <div>
+                            <label style="font-weight: 700; font-size: 12.5px;">AI Confidence Threshold (<span id="thresholdValDisplay">75%</span>)</label>
+                            <input type="range" min="50" max="95" value="75" class="topbar-search-input" style="width: 100%; margin-top: 6px;" id="thresholdSlider">
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: 700; font-size: 12.5px;">Real-Time Browser Interception</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">Notify when zero-day phishing patterns are detected in traffic.</div>
+                            </div>
+                            <input type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--cyan);">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 17. HELP & DOCUMENTATION
+                 ============================================================ -->
+            <section class="section-pane" id="section-help">
+                <div class="section-header-block">
+                    <h2>Help & Architecture Documentation</h2>
+                    <p>Learn how PhishGuard's hybrid neural and heuristic engine detects malicious domains.</p>
+                </div>
+
+                <div class="cyber-card" style="max-width: 820px;">
+                    <div class="card-header"><div class="card-title">How PhishGuard Works</div></div>
+                    <div class="card-body" style="font-size: 12.5px; line-height: 1.7; color: var(--text-secondary);">
+                        <p><strong>1. URL Normalization & Lexical Feature Extraction</strong>: Deconstructs target URLs to extract entropy, subdomain depth, Levenshtein distance, and homoglyph mutations.</p>
+                        <p style="margin-top: 8px;"><strong>2. Threat Intelligence Verification</strong>: Probes newly registered domain registers (NRD) and WHOIS reputations.</p>
+                        <p style="margin-top: 8px;"><strong>3. Machine Learning Inference</strong>: Evaluates features against the trained Random Forest classifier with 96.8% benchmark accuracy.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 18. SECURITY ANALYST PROFILE
+                 ============================================================ -->
+            <section class="section-pane" id="section-profile">
+                <div class="section-header-block">
+                    <h2>Security Analyst Profile</h2>
+                    <p>Operator credentials, clearance level, and session authorization.</p>
+                </div>
+
+                <div class="cyber-card" style="max-width: 680px;">
+                    <div class="card-body" style="display: flex; align-items: center; gap: 18px;">
+                        <div class="user-avatar-pill" id="profileUserAvatar" style="width: 60px; height: 60px; font-size: 22px;">RS</div>
+                        <div>
+                            <h3 style="font-size: 17px; font-weight: 800;" id="profileName">Ridhim Sahu</h3>
+                            <div style="font-size: 11.5px; color: var(--cyan); font-family: var(--font-mono);">SOC LEVEL 3 • LEAD SECURITY ANALYST</div>
+                            <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">Clearance ID: PG-SOC-94821 • 256-Bit Encrypted Session</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 19. EXCLUSIVE — PHISHGUARD BROWSER EXTENSION
+                 ============================================================ -->
+            <section class="section-pane" id="section-extension">
+                <div class="section-header-block">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                        <span class="badge-exclusive">EXCLUSIVE MODULE</span>
+                        <span class="nav-badge live">MANIFEST V3</span>
+                    </div>
+                    <h2>PhishGuard Browser Extension</h2>
+                    <p>Real-time phishing protection directly inside your browser.</p>
+                </div>
+
+                <!-- Hero Showcase -->
+                <div class="extension-hero-dual">
+                    <div class="ext-hero-left">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <div class="brand-mark" style="width: 32px; height: 32px;"><span style="font-size: 16px;">🛡️</span></div>
+                            <span style="font-weight: 800; font-size: 15px; color: var(--text-primary);">PhishGuard Link Scanner <span class="mono" style="font-size: 11px; color: #c084fc;">v2.1.0</span></span>
+                        </div>
+                        <h2>Protect every click with PhishGuard</h2>
+                        <p>
+                            PhishGuard analyzes websites and links while you browse and warns you about suspicious or potentially dangerous destinations in real time before credentials can be stolen.
+                        </p>
+                        <div class="ext-cta-row">
+                            <a href="phishguard-extension-v2.zip" download="phishguard-extension-v2.zip" class="btn-ext-primary" id="extInstallCtaBtn" style="text-decoration: none;">
+                                <span>📥</span>
+                                <span>Download Extension ZIP</span>
+                            </a>
+                            <button type="button" class="btn-ext-secondary" id="extViewGuideBtn">
+                                <span>📖</span>
+                                <span>Setup Guide</span>
+                            </button>
+                            <button type="button" class="btn-ext-secondary" id="extCheckStatusBtn">
+                                <span>🔄</span>
+                                <span>Check Status</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ext-hero-right">
+                        <!-- Realistic Extension Popup Mockup -->
+                        <div class="ext-popup-mockup-frame">
+                            <div style="padding: 10px 12px; background: #0a0f18; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 12px;">
+                                    <span>🛡️</span>
+                                    <span>PhishGuard</span>
+                                    <span class="mono" style="font-size: 9px; color: var(--cyan); background: rgba(0,242,254,0.1); padding: 1px 4px; border-radius: 3px;">v2.1.0</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--emerald); font-weight: 600;">
+                                    <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 6px var(--emerald);"></span>
+                                    <span>Active</span>
+                                </div>
+                            </div>
+
+                            <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span class="mono" style="font-size: 9px; color: var(--text-muted);">CURRENT WEBSITE</span>
+                                    <span class="factor-status-pill critical" id="mockupVerdictPill">● PHISHING</span>
+                                </div>
+                                <div class="mono" style="font-size: 11.5px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="mockupDomainText">netflix-billing-update.info</div>
+                                
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin-top: 4px;">
+                                    <span style="color: var(--text-muted);">Risk Score</span>
+                                    <span class="mono" style="font-weight: 700; color: var(--crimson);" id="mockupRiskScore">98.2%</span>
+                                </div>
+                                <div style="height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;">
+                                    <div style="width: 98.2%; height: 100%; background: var(--crimson); border-radius: 3px;" id="mockupRiskBar"></div>
+                                </div>
+
+                                <button type="button" class="btn-primary" style="height: 28px; font-size: 11px; margin-top: 6px;" id="mockupScanBtn">⚡ Scan Page</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extension Status Notification Card -->
+                <div class="cyber-card" style="margin-bottom: 24px;">
+                    <div class="card-header">
+                        <div class="card-title"><span>🔌</span><span>Browser Protection Status</span></div>
+                        <span class="card-badge demo" id="extLiveStatusBadge">SETUP REQUIRED</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+                            <div>
+                                <div style="font-size: 13.5px; font-weight: 700; color: var(--text-primary);" id="extStatusMessageTitle">Extension status cannot be automatically verified</div>
+                                <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                                    Load the unpacked extension in Chrome/Edge via Developer Mode to activate real-time background protection.
+                                </p>
+                                <div style="display: flex; gap: 16px; margin-top: 8px; font-size: 11.5px; color: var(--text-secondary);">
+                                    <span>Version: <strong class="mono" style="color: #c084fc;">2.1.0</strong></span>
+                                    <span>Protection: <strong class="mono" style="color: var(--emerald);">Enabled / Configurable</strong></span>
+                                    <span>Last Check: <strong class="mono" id="extLastCheckTimestamp">Just now</strong></span>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button type="button" class="topbar-action-btn" id="openSetupGuideBtn">📖 Open Setup Guide</button>
+                                <button type="button" class="topbar-action-btn" id="checkInstallBtn">🔄 Test Extension</button>
+                                <a href="phishguard-extension-v2.zip" download="phishguard-extension-v2.zip" class="topbar-action-btn" style="text-decoration: none;">📥 Download ZIP</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Grid (9 Cards) -->
+                <div class="section-header-block" style="margin-top: 10px; margin-bottom: 14px;">
+                    <h3>Core Extension Capabilities</h3>
+                    <p>Comprehensive security layers operating directly within your browser runtime.</p>
+                </div>
+
+                <div class="ext-features-grid">
+                    <div class="ext-feature-card">
+                        <span class="ext-feat-icon">🔍</span>
+                        <div class="ext-feat-title">Real-Time Website Scanning</div>
+                        <div class="ext-feat-desc">Automatically analyze the current website's DOM and cryptographic pedigree as soon as navigation completes.</div>
+                    </div>
+
+                    <div class="ext-feature-card">
+                        <span class="ext-feat-icon">🚨</span>
+                        <div class="ext-feat-title">Phishing Alerts</div>
+                        <div class="ext-feat-desc">Warn users with high-priority overlay banners when deceptive brand impersonations are detected.</div>
+                    </div>
+
+                    <div class="ext-feature-card">
+                        <span class="ext-feat-icon">🔗</span>
+                        <div class="ext-feat-title">Link Scanning</div>
+                        <div class="ext-feat-desc">Inspect and preview hyperlink destinations before clicking to intercept zero-day redirects.</div>
+                    </div>
+
+                    <div class="ext-feature-card">
+                        <span class="ext-feat-icon">🛡️</span>
+                        <div class="ext-feat-title">Auto Protection</div>
+                        <div class="ext-feat-desc">Continuously protect browsing sessions in the background using lightweight heuristic ML models.</div>
+                    </div>
+
+                    <div class="ext-feature-card">
+                        <span class="ext-feat-icon">📊</span>
+                        <div class="ext-feat-title">Security Insights</div>
+                        <div class="ext-feat-desc">View SSL certificate pedigree, domain age calculations, and classifier confidence scores.</div>
+                    </div>
+
+                    <div class="ext-feature-card">
+                        <span class="ext-feat-icon">🕘</span>
+                        <div class="ext-feat-title">Scan History</div>
+                        <div class="ext-feat-desc">Review previously visited and evaluated domains with searchable timestamps and risk metrics.</div>
+                    </div>
+
+                    <div class="ext-feature-card">
+                        <span class="ext-feat-icon">⚙️</span>
+                        <div class="ext-feat-title">Sensitivity Controls</div>
+                        <div class="ext-feat-desc">Adjust AI detection thresholds (Low, Medium, High) to balance false-positive tolerance.</div>
+                    </div>
+
+                    <div class="ext-feature-card">
+                        <span class="ext-feat-icon">🚫</span>
+                        <div class="ext-feat-title">Allow / Block Lists</div>
+                        <div class="ext-feat-desc">Customize trusted domain registries or enforce strict blocking on suspicious destination IPs.</div>
+                    </div>
+
+                    <div class="ext-feature-card">
+                        <span class="ext-feat-icon">🔔</span>
+                        <div class="ext-feat-title">Security Notifications</div>
+                        <div class="ext-feat-desc">Receive instant OS-level desktop notifications when critical phishing vectors are intercepted.</div>
+                    </div>
+                </div>
+
+                <!-- Browser Protection Overview Capability Dashboard -->
+                <div class="section-header-block" style="margin-top: 14px; margin-bottom: 14px;">
+                    <h3>Browser Protection Overview</h3>
+                    <p>Live capability telemetry synchronized from the extension background worker.</p>
+                </div>
+
+                <div class="kpi-metrics-grid" style="grid-template-columns: repeat(6, 1fr); margin-bottom: 24px;">
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap" style="color: var(--emerald);">🛡️</span>
+                            <span class="kpi-trend-tag positive">ACTIVE</span>
+                        </div>
+                        <div class="kpi-main-val" style="font-size: 16px; color: var(--emerald);">ACTIVE</div>
+                        <div class="kpi-label">Protection Status</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap">🔍</span>
+                            <span class="kpi-trend-tag info">TODAY</span>
+                        </div>
+                        <div class="kpi-main-val" id="extStatScans">24</div>
+                        <div class="kpi-label">Today's Scans</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap" style="color: var(--crimson);">🚫</span>
+                            <span class="kpi-trend-tag danger">BLOCK</span>
+                        </div>
+                        <div class="kpi-main-val" style="color: var(--crimson);" id="extStatThreats">5</div>
+                        <div class="kpi-label">Threats Blocked</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap" style="color: var(--amber);">⚠️</span>
+                            <span class="kpi-trend-tag danger">WARN</span>
+                        </div>
+                        <div class="kpi-main-val" style="color: var(--amber);" id="extStatSuspicious">8</div>
+                        <div class="kpi-label">Suspicious Links</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap" style="color: var(--emerald);">✓</span>
+                            <span class="kpi-trend-tag positive">CLEAN</span>
+                        </div>
+                        <div class="kpi-main-val" style="color: var(--emerald);" id="extStatSafe">19</div>
+                        <div class="kpi-label">Safe Websites</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap" style="color: var(--cyan);">🎯</span>
+                            <span class="kpi-trend-tag info">SCORE</span>
+                        </div>
+                        <div class="kpi-main-val" style="color: var(--cyan);" id="extStatScore">94%</div>
+                        <div class="kpi-label">Protection Score</div>
+                    </div>
+                </div>
+
+                <!-- Browser Protection Visualization Flow -->
+                <div class="protection-flow-container">
+                    <div class="card-title" style="margin-bottom: 6px;"><span>⚡</span><span>Real-Time Traffic Inspection Pipeline</span></div>
+                    <p style="font-size: 12px; color: var(--text-muted);">How PhishGuard intercepts, deconstructs, and scores web requests inside your browser.</p>
+
+                    <div class="flow-nodes-line">
+                        <div class="flow-node-item active">
+                            <div class="flow-node-icon-box">💻</div>
+                            <span class="mono" style="font-size: 10px; font-weight: 700;">BROWSER</span>
+                        </div>
+                        <div class="flow-arrow-track"></div>
+                        <div class="flow-node-item active">
+                            <div class="flow-node-icon-box">🌐</div>
+                            <span class="mono" style="font-size: 10px; font-weight: 700;">REQUEST</span>
+                        </div>
+                        <div class="flow-arrow-track"></div>
+                        <div class="flow-node-item active">
+                            <div class="flow-node-icon-box" style="border-color: var(--purple); color: #c084fc;">🧩</div>
+                            <span class="mono" style="font-size: 10px; font-weight: 700; color: #c084fc;">EXTENSION</span>
+                        </div>
+                        <div class="flow-arrow-track"></div>
+                        <div class="flow-node-item active">
+                            <div class="flow-node-icon-box">🧠</div>
+                            <span class="mono" style="font-size: 10px; font-weight: 700;">AI MODEL</span>
+                        </div>
+                        <div class="flow-arrow-track"></div>
+                        <div class="flow-node-item active">
+                            <div class="flow-node-icon-box" style="border-color: var(--emerald); color: var(--emerald);">🛡️</div>
+                            <span class="mono" style="font-size: 10px; font-weight: 700; color: var(--emerald);">VERDICT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Protection Shield Animation -->
+                <div class="cyber-card" style="margin-bottom: 24px;">
+                    <div class="card-header">
+                        <div class="card-title"><span>🛡️</span><span>Active Browser Perimeter</span></div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 11.5px; color: var(--text-muted);">Toggle Shield Demo:</span>
+                            <button type="button" class="topbar-action-btn" id="toggleShieldDemoBtn" style="height: 26px; font-size: 11px;">Toggle State</button>
+                        </div>
+                    </div>
+                    <div class="browser-shield-pulse-wrap">
+                        <div class="shield-pulse-ring" id="browserShieldRing">
+                            <span>🛡️</span>
+                        </div>
+                        <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 4px;" id="browserShieldTitle">YOUR BROWSER IS PROTECTED</h3>
+                        <p style="font-size: 12px; color: var(--emerald); font-weight: 600;" id="browserShieldSubtitle">🟢 Real-Time Link & URL Inspection Active</p>
+                    </div>
+                </div>
+
+                <!-- 7-Step Installation Guide -->
+                <div class="section-header-block" id="installGuideSection" style="margin-top: 14px; margin-bottom: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <h3>How to Install the Extension</h3>
+                            <p>Follow these 7 steps to load PhishGuard into any Chromium-based browser in seconds.</p>
+                        </div>
+                        <a href="phishguard-extension-v2.zip" download="phishguard-extension-v2.zip" class="btn-ext-primary" style="text-decoration: none; height: 36px; padding: 0 16px; font-size: 12px;">
+                            <span>📥</span>
+                            <span>Download phishguard-extension-v2.zip</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="install-steps-grid">
+                    <div class="step-card">
+                        <div class="step-num-pill">1</div>
+                        <h4>Download ZIP</h4>
+                        <p>Download <code class="mono">phishguard-extension-v2.zip</code> using the button above.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-num-pill">2</div>
+                        <h4>Extract Archive</h4>
+                        <p>Extract the ZIP to a permanent folder like <code class="mono">PhishGuard-Link-Scanner/</code>.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-num-pill">3</div>
+                        <h4>Open Extensions Page</h4>
+                        <p>Navigate to <code class="mono">chrome://extensions</code> or <code class="mono">edge://extensions</code>.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-num-pill">4</div>
+                        <h4>Enable Developer Mode</h4>
+                        <p>Toggle the <strong>Developer mode</strong> switch in the top-right corner.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-num-pill">5</div>
+                        <h4>Click Load Unpacked</h4>
+                        <p>Click <strong>Load unpacked</strong> and select the extracted extension folder.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-num-pill">6</div>
+                        <h4>Pin to Toolbar</h4>
+                        <p>Click the puzzle icon (🧩) and pin <strong>PhishGuard Link Scanner</strong>.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-num-pill">7</div>
+                        <h4>Verify Protection</h4>
+                        <p>Open any website and click the icon to see live risk analysis.</p>
+                    </div>
+
+                    <div class="step-card" style="background: rgba(168, 85, 247, 0.08); border-color: rgba(168, 85, 247, 0.3);">
+                        <div class="step-num-pill" style="background: #a855f7; color: #fff;">✓</div>
+                        <h4 style="color: #c084fc;">Ready to Protect!</h4>
+                        <p>Your browser is now safeguarded with AI-powered phishing defense.</p>
+                    </div>
+                </div>
+
+                <!-- Supported Browsers -->
+                <div class="section-header-block" style="margin-top: 14px; margin-bottom: 12px;">
+                    <h3>Supported Chromium Browsers</h3>
+                </div>
+                <div class="browser-compat-row" style="margin-bottom: 24px;">
+                    <div class="compat-item"><span>🌐</span><span>Google Chrome</span></div>
+                    <div class="compat-item"><span>🌀</span><span>Chromium</span></div>
+                    <div class="compat-item"><span>🌊</span><span>Microsoft Edge</span></div>
+                    <div class="compat-item"><span>🦁</span><span>Brave Browser</span></div>
+                    <div class="compat-item"><span>🔴</span><span>Opera / Opera GX</span></div>
+                    <div class="compat-item"><span>⚡</span><span>Vivaldi</span></div>
+                </div>
+
+                <!-- Frequently Asked Questions (FAQ) -->
+                <div class="section-header-block" style="margin-top: 14px; margin-bottom: 12px;">
+                    <h3>Frequently Asked Questions</h3>
+                </div>
+                <div class="cyber-card" style="margin-bottom: 24px;">
+                    <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+                        <div>
+                            <strong style="font-size: 13px; color: var(--text-primary);">Why do I need to load unpacked in Developer Mode?</strong>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                                PhishGuard Link Scanner is packaged as an open, inspectable Developer Build (Manifest V3). Loading unpacked provides full local execution with complete privacy and zero background telemetry harvesting.
+                            </p>
+                        </div>
+                        <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+                            <strong style="font-size: 13px; color: var(--text-primary);">How does real-time link inspection work without slowing down browsing?</strong>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                                PhishGuard computes mathematical lexical and entropy heuristics in asynchronous service workers (< 2ms) without delaying page network requests.
+                            </p>
+                        </div>
+                        <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+                            <strong style="font-size: 13px; color: var(--text-primary);">Does PhishGuard transmit my private data or passwords?</strong>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                                Never. Inspection evaluates domain metadata and public TLS certificates. Form inputs and credentials are never stored, transmitted, or logged.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================
+                 20. EXCLUSIVE — BROWSER PROTECTION
+                 ============================================================ -->
+            <section class="section-pane" id="section-browser-protection">
+                <div class="section-header-block">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                        <span class="badge-exclusive">EXCLUSIVE MODULE</span>
+                        <span class="nav-badge live">LIVE SHIELD</span>
+                    </div>
+                    <h2>Browser Protection</h2>
+                    <p>Monitor your browser security with PhishGuard.</p>
+                </div>
+
+                <!-- Status & Telemetry Overview Cards -->
+                <div class="kpi-metrics-grid" style="grid-template-columns: repeat(6, 1fr); margin-bottom: 24px;">
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap" style="color: var(--emerald);">🛡️</span>
+                            <span class="kpi-trend-tag positive">LIVE</span>
+                        </div>
+                        <div class="kpi-main-val" style="font-size: 16px; color: var(--emerald);">ACTIVE</div>
+                        <div class="kpi-label">Protection Status</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap">🌐</span>
+                            <span class="kpi-trend-tag info">BROWSER</span>
+                        </div>
+                        <div class="kpi-main-val" style="font-size: 15px;">Chromium</div>
+                        <div class="kpi-label">Current Browser</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap">🧩</span>
+                            <span class="kpi-trend-tag info">V3</span>
+                        </div>
+                        <div class="kpi-main-val" style="font-size: 16px; color: #c084fc;">v2.1.0</div>
+                        <div class="kpi-label">Extension Version</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap">⏱️</span>
+                            <span class="kpi-trend-tag info">SYNC</span>
+                        </div>
+                        <div class="kpi-main-val" style="font-size: 15px;">Just now</div>
+                        <div class="kpi-label">Last Scan</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap" style="color: var(--crimson);">🚨</span>
+                            <span class="kpi-trend-tag danger">BLOCKED</span>
+                        </div>
+                        <div class="kpi-main-val" style="color: var(--crimson);">5</div>
+                        <div class="kpi-label">Threats Detected</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top-row">
+                            <span class="kpi-icon-wrap" style="color: var(--emerald);">🎯</span>
+                            <span class="kpi-trend-tag positive">TARGET</span>
+                        </div>
+                        <div class="kpi-main-val mono" style="font-size: 12px; color: var(--text-primary);" title="netflix-billing-update.info">netflix-billing...</div>
+                        <div class="kpi-label">Last Target Domain</div>
+                    </div>
+                </div>
+
+                <!-- Security Alert Previews (Demo Previews) -->
+                <div class="section-header-block" style="margin-top: 14px; margin-bottom: 12px;">
+                    <h3>Extension Security Alert Previews</h3>
+                    <p>Sample real-time alert overlays generated when navigating across different threat tiers.</p>
+                </div>
+
+                <div class="alert-previews-grid">
+                    <div class="alert-preview-card phish">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 800; font-size: 13px; color: var(--crimson);">🔴 Phishing Website Detected</span>
+                            <span class="factor-status-pill critical">CRITICAL</span>
+                        </div>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Potential phishing website detected attempting to mimic banking login.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                            <span style="font-size: 11px; color: var(--text-muted);">Risk Score: <strong class="mono" style="color: var(--crimson);">94%</strong></span>
+                            <button type="button" class="topbar-action-btn" style="height: 24px; padding: 0 8px; font-size: 10.5px;" onclick="setActiveSection('scanner')">View Analysis →</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-preview-card suspicious">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 800; font-size: 13px; color: var(--amber);">🟡 Suspicious Website</span>
+                            <span class="factor-status-pill warning">SUSPICIOUS</span>
+                        </div>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">This website contains suspicious indicators and newly registered DNS records.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                            <span style="font-size: 11px; color: var(--text-muted);">Risk Score: <strong class="mono" style="color: var(--amber);">67%</strong></span>
+                            <button type="button" class="topbar-action-btn" style="height: 24px; padding: 0 8px; font-size: 10.5px;" onclick="setActiveSection('scanner')">View Analysis →</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-preview-card safe">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 800; font-size: 13px; color: var(--emerald);">🟢 Website Appears Safe</span>
+                            <span class="factor-status-pill safe">VERIFIED</span>
+                        </div>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">No significant phishing indicators detected. Cryptographic trust validated.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                            <span style="font-size: 11px; color: var(--text-muted);">Risk Score: <strong class="mono" style="color: var(--emerald);">8%</strong></span>
+                            <button type="button" class="topbar-action-btn" style="height: 24px; padding: 0 8px; font-size: 10.5px;" onclick="setActiveSection('scanner')">View Analysis →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Browser Protection Settings Shortcut Cards -->
+                <div class="section-header-block" style="margin-top: 14px; margin-bottom: 12px;">
+                    <h3>Extension Settings & Sensitivity Configuration</h3>
+                </div>
+
+                <div class="cyber-card" style="max-width: 800px; margin-bottom: 24px;">
+                    <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);">
+                            <div>
+                                <div style="font-weight: 700; font-size: 13px;">Real-Time Protection</div>
+                                <div style="font-size: 11.5px; color: var(--text-muted);">Enable background traffic intercept and on-page link inspection.</div>
+                            </div>
+                            <span class="factor-status-pill safe">ON</span>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);">
+                            <div>
+                                <div style="font-weight: 700; font-size: 13px;">Detection Sensitivity</div>
+                                <div style="font-size: 11.5px; color: var(--text-muted);">Set AI confidence threshold for threat classification.</div>
+                            </div>
+                            <span class="factor-status-pill warning">MEDIUM (STANDARD)</span>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);">
+                            <div>
+                                <div style="font-weight: 700; font-size: 13px;">Security Notifications</div>
+                                <div style="font-size: 11.5px; color: var(--text-muted);">Show OS desktop notifications on critical interceptions.</div>
+                            </div>
+                            <span class="factor-status-pill safe">ENABLED</span>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: 700; font-size: 13px;">Allow & Block Lists</div>
+                                <div style="font-size: 11.5px; color: var(--text-muted);">Manage trusted roots and zero-tolerance blacklists.</div>
+                            </div>
+                            <button type="button" class="topbar-action-btn" onclick="setActiveSection('extension')">Open Settings →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</div>
+
+<!-- Toast Notification Stack -->
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- Command Palette Modal (Ctrl+K) -->
+<div class="modal-backdrop" id="commandPaletteModal">
+    <div class="palette-card">
+        <div class="palette-input-wrap">
+            <span>🔍</span>
+            <input type="text" class="palette-input" id="paletteInput" placeholder="Quick scan domain or jump to section...">
+            <span class="kbd-shortcut">ESC</span>
+        </div>
+        <div class="palette-results-list">
+            <div class="palette-item" onclick="quickPaletteScan('netflix-billing-update.info')">
+                <span>⚡ Scan: netflix-billing-update.info</span>
+                <span class="mono">Target</span>
+            </div>
+            <div class="palette-item" onclick="quickPaletteScan('paypal-secure-verify.net')">
+                <span>⚡ Scan: paypal-secure-verify.net</span>
+                <span class="mono">Target</span>
+            </div>
+            <div class="palette-item" onclick="setActiveSection('overview')">
+                <span>📊 Jump to Security Overview Dashboard</span>
+                <span class="mono">View</span>
+            </div>
+            <div class="palette-item" onclick="setActiveSection('nrd')">
+                <span>⏱️ Jump to Newly Registered Domains</span>
+                <span class="mono">View</span>
+            </div>
+            <div class="palette-item" onclick="setActiveSection('comparison')">
+                <span>🔬 Jump to Website Comparison Lab</span>
+                <span class="mono">View</span>
+            </div>
+        </div>
+<!-- Extension Installation & Setup Guide Modal -->
+<div class="modal-backdrop" id="extensionInstallModal">
+    <div class="palette-card" style="max-width: 680px; max-height: 90vh; display: flex; flex-direction: column;">
+        <div class="palette-input-wrap" style="justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 18px;">🛡️</span>
+                <div>
+                    <h3 style="font-size: 14px; font-weight: 800; color: var(--text-primary);">Install PhishGuard Link Scanner <span class="mono" style="font-size: 11px; color: #c084fc;">v2.1.0</span></h3>
+                    <p style="font-size: 11px; color: var(--text-muted);">Chromium Unpacked Developer Build Installation Guide</p>
+                </div>
+            </div>
+            <button type="button" class="icon-button" id="closeInstallModalBtn" title="Close Modal" style="width: 28px; height: 28px;">✕</button>
+        </div>
+
+        <!-- Stepper Bar -->
+        <div class="modal-stepper-bar" id="modalStepperBar">
+            <div class="stepper-tab active" data-step="1">
+                <span class="stepper-num">1</span>
+                <span>Download</span>
+            </div>
+            <div class="stepper-tab" data-step="2">
+                <span class="stepper-num">2</span>
+                <span>Extract</span>
+            </div>
+            <div class="stepper-tab" data-step="3">
+                <span class="stepper-num">3</span>
+                <span>Extensions</span>
+            </div>
+            <div class="stepper-tab" data-step="4">
+                <span class="stepper-num">4</span>
+                <span>Dev Mode</span>
+            </div>
+            <div class="stepper-tab" data-step="5">
+                <span class="stepper-num">5</span>
+                <span>Load</span>
+            </div>
+            <div class="stepper-tab" data-step="6">
+                <span class="stepper-num">6</span>
+                <span>Pin</span>
+            </div>
+            <div class="stepper-tab" data-step="7">
+                <span class="stepper-num">7</span>
+                <span>Protect</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Step Content Body -->
+        <div class="modal-step-body" id="modalStepBody" style="padding: 22px; overflow-y: auto; flex: 1;">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Modal Footer Controls -->
+        <div style="padding: 12px 20px; background: var(--bg-surface-elevated); border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+            <button type="button" class="topbar-action-btn" id="modalPrevStepBtn" style="display: none;">← Previous Step</button>
+            <a href="phishguard-extension-v2.zip" download="phishguard-extension-v2.zip" class="topbar-action-btn" style="text-decoration: none; font-size: 11px;">📥 Download ZIP</a>
+            <button type="button" class="btn-ext-primary" id="modalNextStepBtn" style="height: 34px; padding: 0 16px; font-size: 12px;">Next Step →</button>
+        </div>
+    </div>
+</div>
+
+<!-- Master Application Script -->
+<script src="script.js"></script>
+
+</body>
+</html>

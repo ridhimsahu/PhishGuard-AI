@@ -1,0 +1,596 @@
+/**
+ * PHISHGUARD — Enterprise Authentication Portal Stylesheet
+ * Premium Cybersecurity UI/UX with Smooth Hardware-Accelerated Animations
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+    --bg-base: #04070d;
+    --bg-surface: rgba(10, 15, 24, 0.88);
+    --bg-surface-elevated: #0f1726;
+    --bg-input: rgba(6, 10, 17, 0.95);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --cyan: #00f2fe;
+    --cyan-glow: rgba(0, 242, 254, 0.35);
+    --cyan-soft: rgba(0, 242, 254, 0.1);
+    
+    --purple: #a855f7;
+    --purple-soft: rgba(168, 85, 247, 0.15);
+    
+    --emerald: #00f5a0;
+    --emerald-soft: rgba(0, 245, 160, 0.12);
+    
+    --crimson: #ff3366;
+    --crimson-soft: rgba(255, 51, 102, 0.12);
+    
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-medium: rgba(255, 255, 255, 0.14);
+    --border-focus: rgba(0, 242, 254, 0.6);
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-full: 9999px;
+    
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   ANIMATED CYBERSECURITY BACKGROUND
+   ============================================================ */
+
+.auth-bg-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.cyber-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.75;
+}
+
+.bg-radar-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(circle, rgba(0, 242, 254, 0.08) 0%, rgba(168, 85, 247, 0.04) 45%, transparent 70%);
+    pointer-events: none;
+    border-radius: 50%;
+    animation: radarBreathe 8s ease-in-out infinite alternate;
+}
+
+.bg-grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: 40px 40px;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+}
+
+@keyframes radarBreathe {
+    0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.85; }
+}
+
+/* ============================================================
+   AUTHENTICATION CARD & GLASS EFFECT
+   ============================================================ */
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--bg-surface);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-lg);
+    box-shadow: 
+        0 25px 60px -15px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(0, 242, 254, 0.06),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    padding: 34px 32px 28px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    animation: cardEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Subtle moving gradient border */
+.card-glow-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--cyan) 25%, 
+        #c084fc 50%, 
+        var(--emerald) 75%, 
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: gradientBorderMove 4s linear infinite;
+}
+
+@keyframes gradientBorderMove {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+/* Staggered Element Entrance */
+.anim-stagger {
+    animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--stagger, 1) * 65ms + 100ms);
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   BRAND HEADER & SHIELD LOGO
+   ============================================================ */
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.brand-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(168, 85, 247, 0.18));
+    border: 1px solid rgba(0, 242, 254, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: shieldBreathe 4s ease-in-out infinite;
+}
+
+.brand-icon-box:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 28px rgba(0, 242, 254, 0.45);
+    border-color: var(--cyan);
+}
+
+@keyframes shieldBreathe {
+    0%, 100% { box-shadow: 0 0 16px rgba(0, 242, 254, 0.2); }
+    50% { box-shadow: 0 0 26px rgba(0, 242, 254, 0.4); }
+}
+
+.brand-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.brand-badge {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--cyan-soft);
+    border: 1px solid rgba(0, 242, 254, 0.35);
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+}
+
+.brand-tagline {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    margin-top: 1px;
+}
+
+/* ============================================================
+   STATUS TELEMETRY CHIPS
+   ============================================================ */
+
+.telemetry-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.telemetry-pill {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: var(--radius-full);
+    background: rgba(15, 23, 38, 0.7);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.telemetry-pill:hover {
+    border-color: var(--border-medium);
+    color: var(--text-primary);
+}
+
+.telemetry-pill.live {
+    border-color: rgba(0, 245, 160, 0.25);
+    background: rgba(0, 245, 160, 0.06);
+    color: #e2e8f0;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald);
+    animation: dotPulse 2s infinite ease-in-out;
+}
+
+@keyframes dotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* ============================================================
+   AUTH HEADING & FORM
+   ============================================================ */
+
+.auth-heading {
+    margin-bottom: 18px;
+}
+
+.auth-heading h2 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+}
+
+.auth-heading p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.security-level-tag {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--cyan);
+    background: var(--cyan-soft);
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+/* Status Notifications */
+.status-message {
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    margin-bottom: 16px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.2s ease;
+}
+
+.status-message.error {
+    background: rgba(255, 51, 102, 0.12);
+    border: 1px solid rgba(255, 51, 102, 0.35);
+    color: #fca5a5;
+    animation: shakeError 0.35s ease;
+}
+
+.status-message.success {
+    background: rgba(0, 245, 160, 0.12);
+    border: 1px solid rgba(0, 245, 160, 0.35);
+    color: #86efac;
+}
+
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.input-container:focus-within {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px var(--cyan-soft), 0 0 15px rgba(0, 242, 254, 0.12);
+    background: #090e17;
+}
+
+.input-container.valid {
+    border-color: rgba(0, 245, 160, 0.5);
+}
+
+.input-field-icon {
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
+    transition: color 0.2s ease;
+}
+
+.input-container:focus-within .input-field-icon {
+    color: var(--cyan);
+}
+
+.form-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 0;
+    font-size: 13px;
+    color: var(--text-primary);
+    font-family: inherit;
+    outline: none;
+}
+
+.form-input::placeholder {
+    color: #475569;
+}
+
+/* Password Toggle Button */
+.password-toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: color 0.15s ease;
+}
+
+.password-toggle-btn:hover {
+    color: var(--cyan);
+}
+
+/* ============================================================
+   SUBMIT BUTTON & SHIMMER
+   ============================================================ */
+
+.auth-submit-btn {
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #00f2fe 0%, #0284c7 100%);
+    color: #030b14;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(0, 242, 254, 0.35);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    border: none;
+    margin-top: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 26px rgba(0, 242, 254, 0.55);
+}
+
+.auth-submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.auth-submit-btn:disabled {
+    opacity: 0.85;
+    cursor: not-allowed;
+}
+
+/* Moving Shimmer Effect on Button */
+.btn-shimmer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    transition: none;
+    pointer-events: none;
+}
+
+.auth-submit-btn:hover .btn-shimmer {
+    animation: btnShimmerSlide 1.2s ease infinite;
+}
+
+@keyframes btnShimmerSlide {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+
+.btn-spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(3, 11, 20, 0.3);
+    border-top-color: #030b14;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.btn-spinner.active {
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   FOOTER ACTIONS
+   ============================================================ */
+
+.auth-footer-text {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.demo-account-link {
+    color: var(--cyan);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    display: inline-block;
+}
+
+.demo-account-link:hover {
+    color: #38bdf8;
+    transform: translateX(2px);
+}
+
+.security-footer-badge {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+/* ============================================================
+   ACCESSIBILITY & REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .bg-radar-glow, .card-glow-border, .brand-icon-box {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 26px 20px 22px;
+    }
+}
