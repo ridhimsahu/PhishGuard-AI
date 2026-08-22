@@ -3,12 +3,20 @@ PHISHGUARD — Flask API Backend Service
 Provides RESTful endpoints for real-time URL classification & threat telemetry
 """
 
+import os
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from backend.model import PhishingDetectorModel
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 app = Flask(__name__)
-CORS(app, supports_credentials=True)
+cors_origin = os.environ.get("CORS_ORIGIN", "*")
+CORS(app, supports_credentials=True, origins=cors_origin if cors_origin != "*" else None)
 
 detector = PhishingDetectorModel()
 
@@ -99,4 +107,7 @@ def signup():
     })
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    host = os.environ.get("HOST", "0.0.0.0")
+    debug = os.environ.get("DEBUG", "True").lower() in ("true", "1")
+    app.run(host=host, port=port, debug=debug)
